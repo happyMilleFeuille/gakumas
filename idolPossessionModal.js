@@ -831,6 +831,49 @@ export function openIdolPossessionModal() {
                 box-shadow: none;
                 transition: transform 0.15s ease;
             }
+            .pssr-stat-waffle-wrap.subtype-waffle {
+                width: 196px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+            }
+            .pssr-waffle-subtype-icon {
+                width: 13px;
+                height: 13px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-grid {
+                grid-template-columns: repeat(7, auto);
+                justify-content: center;
+                max-width: none;
+                gap: 4px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-cell {
+                width: 19px;
+                height: 19px;
+                border-radius: 3px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-grid {
+                grid-template-columns: repeat(9, auto);
+                gap: 2.5px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-cell {
+                width: 15px;
+                height: 15px;
+                border-radius: 3px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-grid {
+                grid-template-columns: repeat(10, auto);
+                gap: 2.5px;
+            }
+            .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-cell {
+                width: 12px;
+                height: 12px;
+                border-radius: 2px;
+            }
             .pssr-waffle-footer {
                 font-size: 0.82rem;
                 font-weight: 800;
@@ -1439,6 +1482,49 @@ export function openIdolPossessionModal() {
                     height: 13px !important;
                     border-radius: 2.5px !important;
                 }
+                .pssr-stat-waffle-wrap.subtype-waffle {
+                    width: 121px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-badge {
+                    display: inline-flex !important;
+                    align-items: center !important;
+                    gap: 2px !important;
+                }
+                .pssr-waffle-subtype-icon {
+                    width: 8px !important;
+                    height: 8px !important;
+                    object-fit: contain;
+                    flex-shrink: 0;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(7, auto) !important;
+                    justify-content: center !important;
+                    max-width: none !important;
+                    gap: 2.5px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-cell {
+                    width: 11px !important;
+                    height: 11px !important;
+                    border-radius: 2px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(9, auto) !important;
+                    gap: 1.5px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-cell {
+                    width: 9px !important;
+                    height: 9px !important;
+                    border-radius: 1.5px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(10, auto) !important;
+                    gap: 1.5px !important;
+                }
+                .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-cell {
+                    width: 8px !important;
+                    height: 8px !important;
+                    border-radius: 1.5px !important;
+                }
                 .pssr-waffle-footer {
                     font-size: 0.52rem !important;
                 }
@@ -1551,6 +1637,41 @@ export function openIdolPossessionModal() {
                     height: 22px !important;
                     border-radius: 4px !important;
                     box-shadow: none !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle {
+                    width: 196px !important;
+                }
+                body.is-capturing .pssr-waffle-subtype-icon {
+                    width: 13px !important;
+                    height: 13px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(7, auto) !important;
+                    max-width: none !important;
+                    gap: 4px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-cell {
+                    width: 19px !important;
+                    height: 19px !important;
+                    border-radius: 3px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(9, auto) !important;
+                    gap: 2.5px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle.dense-waffle .pssr-waffle-cell {
+                    width: 15px !important;
+                    height: 15px !important;
+                    border-radius: 3px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-grid {
+                    grid-template-columns: repeat(10, auto) !important;
+                    gap: 2.5px !important;
+                }
+                body.is-capturing .pssr-stat-waffle-wrap.subtype-waffle.ultra-dense-waffle .pssr-waffle-cell {
+                    width: 12px !important;
+                    height: 12px !important;
+                    border-radius: 2px !important;
                 }
                 body.is-capturing .pssr-waffle-footer {
                     font-size: 0.82rem !important;
@@ -1860,7 +1981,13 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
     // Track collapsed state per waffle group across re-renders (undefined = use default)
     const waffleGroupState = {};
 
-    const buildPssrIconsHtml = (cardsList, isOwnedList, { useSeriesBadgeForNormal = false, useWaffleChartForNormalSeries = false, useSubCategoryBadgeForFes = false, useWaffleChartForFesSubCategory = false, usePeriodBadgeForLimitedAndDist = false, useWaffleChartForLimitedPeriod = false, useSeriesBadgeForAnother = false, useWaffleChartForAnotherSeries = false, useWaffleChartForUnitName = false, useOsusumeBadgeForPlan = false, sourceColor = '#93c5fd' } = {}) => {
+    const getNormalizedSubtype = (card) => {
+        let os = getOsusume(card, pssrCards);
+        if (os === 'preservation') os = 'fullpower';
+        return os || '';
+    };
+
+    const buildPssrIconsHtml = (cardsList, isOwnedList, { useSeriesBadgeForNormal = false, useWaffleChartForNormalSeries = false, useSubCategoryBadgeForFes = false, useWaffleChartForFesSubCategory = false, usePeriodBadgeForLimitedAndDist = false, useWaffleChartForLimitedPeriod = false, useSeriesBadgeForAnother = false, useWaffleChartForAnotherSeries = false, useWaffleChartForUnitName = false, useOsusumeBadgeForPlan = false, useWaffleChartForPlanSubtype = false, sourceColor = '#93c5fd' } = {}) => {
         let html = '';
         let hasVisibleCard = false;
         const seenSeries = new Set();
@@ -1868,6 +1995,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
         const seenFes = new Set();
         const seenAnother = new Set();
         const seenUnit = new Set();
+        const seenSubtype = new Set();
         cardsList.forEach(c => {
             if (useSeriesBadgeForAnother && useWaffleChartForAnotherSeries && c.another) {
                 const ak = getCardAnotherKey(c);
@@ -1889,7 +2017,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         if (cardOwned) {
                             waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
                         } else {
-                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #e2e8f0;" title="${cardName}"></div>`;
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
                         }
                     });
 
@@ -1931,7 +2059,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         if (cardOwned) {
                             waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
                         } else {
-                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #e2e8f0;" title="${cardName}"></div>`;
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
                         }
                     });
 
@@ -1972,14 +2100,14 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         if (cardOwned) {
                             waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
                         } else {
-                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #e2e8f0;" title="${cardName}"></div>`;
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
                         }
                     });
 
                     const fillBgPeriod = `background: linear-gradient(to top, ${mixWithWhite(sourceColor, 0.15)} 0%, ${mixWithWhite(sourceColor, 0.15)} ${ratePeriod}%, #ffffff ${ratePeriod}%, #ffffff 100%);`;
                     const borderPeriod = ratePeriod === 100 ? `border-color: ${sourceColor};` : '';
 
-                    const periodGroupKey = `period-${periodKey}`;
+                    const periodGroupKey = `period-${c.source}-${periodKey}`;
                     const isCollapsedPeriod = waffleGroupState[periodGroupKey] !== undefined ? waffleGroupState[periodGroupKey] : false;
                     const rateDisplayPeriod = ratePeriod === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${ratePeriod}%</span>`;
                     html += `
@@ -2013,7 +2141,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         if (cardOwned) {
                             waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
                         } else {
-                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #e2e8f0;" title="${cardName}"></div>`;
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
                         }
                     });
 
@@ -2054,7 +2182,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         if (cardOwned) {
                             waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
                         } else {
-                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #e2e8f0;" title="${cardName}"></div>`;
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
                         }
                     });
 
@@ -2071,6 +2199,55 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                                 ${waffleCellsHtml}
                             </div>
                             <span class="pssr-waffle-footer-badge">${rateDisplaySeries} <span style="font-size: 0.85em; opacity: 0.85; color: #666;">(${ownedSeries}/${totalSeries})</span></span>
+                        </div>
+                    `;
+                }
+            }
+            if (useWaffleChartForPlanSubtype) {
+                const subKey = getNormalizedSubtype(c);
+                const planSubGroupKey = subKey ? (c.another ? `another-${subKey}` : subKey) : '';
+                if (planSubGroupKey && !seenSubtype.has(planSubGroupKey)) {
+                    seenSubtype.add(planSubGroupKey);
+                    const subCards = cardsList.filter(card => {
+                        const cardSubKey = getNormalizedSubtype(card);
+                        const cardGroupKey = cardSubKey ? (card.another ? `another-${cardSubKey}` : cardSubKey) : '';
+                        return cardGroupKey === planSubGroupKey;
+                    });
+                    const totalSub = subCards.length;
+                    const ownedSub = subCards.filter(card => (isOwnedList === true || isOwnedList === false) ? isOwnedList : isCardOwned(card.id)).length;
+                    const rateSub = totalSub > 0 ? Math.round((ownedSub / totalSub) * 100) : 0;
+                    const baseSubTitle = SUB_TYPE_LABELS[lang]?.[subKey] || SUB_TYPE_LABELS.ko[subKey] || subKey;
+                    const anotherPrefix = lang === 'ja' ? 'アナザー' : (lang === 'en' ? 'Another' : '어나더');
+                    const subTitle = c.another ? `${anotherPrefix} - ${baseSubTitle}` : baseSubTitle;
+
+                    let waffleCellsHtml = '';
+                    subCards.forEach(card => {
+                        const cardOwned = (isOwnedList === true || isOwnedList === false) ? isOwnedList : isCardOwned(card.id);
+                        const cardCharId = getCharacterId(card.id);
+                        const cardColor = idolColors[cardCharId] || '#ff4d8d';
+                        const cardName = getLocalizedCardName(card, lang);
+
+                        if (cardOwned) {
+                            waffleCellsHtml += `<div class="pssr-waffle-cell owned" style="background-color: ${cardColor};" title="${cardName}"></div>`;
+                        } else {
+                            waffleCellsHtml += `<div class="pssr-waffle-cell unowned" style="background-color: #cbd5e1;" title="${cardName}"></div>`;
+                        }
+                    });
+
+                    const fillBgSub = `background: linear-gradient(to top, ${mixWithWhite(sourceColor, 0.15)} 0%, ${mixWithWhite(sourceColor, 0.15)} ${rateSub}%, #ffffff ${rateSub}%, #ffffff 100%);`;
+                    const borderSub = rateSub === 100 ? `border-color: ${sourceColor};` : '';
+
+                    const subGroupKey = `subtype-${planSubGroupKey}`;
+                    const isCollapsedSub = waffleGroupState[subGroupKey] !== undefined ? waffleGroupState[subGroupKey] : false;
+                    const densityClass = totalSub > 81 ? ' ultra-dense-waffle' : (totalSub > 49 ? ' dense-waffle' : '');
+                    const rateDisplaySub = rateSub === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${rateSub}%</span>`;
+                    html += `
+                        <div class="pssr-stat-waffle-wrap subtype-waffle${densityClass}${isCollapsedSub ? ' collapsed' : ''}" data-waffle-group="${subGroupKey}" style="${fillBgSub} ${borderSub}" title="${subTitle} (${ownedSub}/${totalSub})">
+                            <span class="pssr-waffle-badge"><img class="pssr-waffle-subtype-icon" src="icons/${subKey}.webp">${subTitle}</span>
+                            <div class="pssr-waffle-grid"${getWaffleGridStyle(totalSub)}>
+                                ${waffleCellsHtml}
+                            </div>
+                            <span class="pssr-waffle-footer-badge">${rateDisplaySub} <span style="font-size: 0.85em; opacity: 0.85; color: #666;">(${ownedSub}/${totalSub})</span></span>
                         </div>
                     `;
                 }
@@ -2127,7 +2304,11 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
             // Determine waffle group for this card
             let waffleGroup = '';
-            if (useSeriesBadgeForAnother && useWaffleChartForAnotherSeries && c.another) {
+            if (useWaffleChartForPlanSubtype) {
+                const subKey = getNormalizedSubtype(c);
+                const planSubGroupKey = subKey ? (c.another ? `another-${subKey}` : subKey) : '';
+                if (planSubGroupKey) waffleGroup = `subtype-${planSubGroupKey}`;
+            } else if (useSeriesBadgeForAnother && useWaffleChartForAnotherSeries && c.another) {
                 const ak = getCardAnotherKey(c);
                 if (ak) waffleGroup = `another-${ak}`;
             } else if (useSubCategoryBadgeForFes && useWaffleChartForFesSubCategory && c.source === 'limited_f') {
@@ -2135,7 +2316,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 if (fo === 1 || fo === 2) waffleGroup = `fes-${fo}`;
             } else if (usePeriodBadgeForLimitedAndDist && useWaffleChartForLimitedPeriod && (c.source === 'limited' || c.source === 'dist')) {
                 const pk = getCardPeriodKey(c);
-                if (pk) waffleGroup = `period-${pk}`;
+                if (pk) waffleGroup = `period-${c.source}-${pk}`;
             } else if (useWaffleChartForUnitName && c.source === 'limited_u') {
                 const uk = (c.name || '').trim();
                 if (uk) waffleGroup = `unit-${uk}`;
@@ -3943,6 +4124,28 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
         anomaly: ['enthusiasm', 'fullpower']
     };
 
+    const sortPlanCardsBySubtype = (cards, plan) => {
+        const specs = PLAN_SPECS[plan] || [];
+        return [...cards].sort((a, b) => {
+            const anotherA = a.another ? 1 : 0;
+            const anotherB = b.another ? 1 : 0;
+            if (anotherA !== anotherB) return anotherA - anotherB;
+
+            const subA = getNormalizedSubtype(a);
+            const subB = getNormalizedSubtype(b);
+            const idxA = specs.indexOf(subA);
+            const idxB = specs.indexOf(subB);
+            const orderA = idxA === -1 ? 999 : idxA;
+            const orderB = idxB === -1 ? 999 : idxB;
+            if (orderA !== orderB) return orderA - orderB;
+
+            const ownershipOrder = Number(isCardOwned(b.id)) - Number(isCardOwned(a.id));
+            if (ownershipOrder !== 0) return ownershipOrder;
+
+            return sortPssrByCharacterAndRelease(a, b);
+        });
+    };
+
     const renderPlanSubGroupsHtml = (cards, isOwned, plan, lang, buildIconsHtml, allPlanCards) => {
         const specs = PLAN_SPECS[plan] || [];
         const leftCards = cards.filter(c => getOsusume(c, pssrCards) === specs[0]);
@@ -4178,27 +4381,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     if (!includeAnother) activeCards = activeCards.filter(c => !c.another);
                     if (!includeDist) activeCards = activeCards.filter(c => c.source !== 'dist');
 
-                    const planCards = activeCards.filter(c => (c.plan || 'sense') === plan);
-                    const ownedCards = planCards.filter(c => isCardOwned(c.id));
-                    const unownedCards = planCards.filter(c => !isCardOwned(c.id));
-
-                    ownedCards.sort(sortPssrByCharacterAndRelease);
-                    unownedCards.sort(sortPssrByCharacterAndRelease);
-
-                    const buildIconsHtml = (cardsList, isOwnedList) => buildPssrIconsHtml(cardsList, isOwnedList, { useOsusumeBadgeForPlan: true });
-
-                    const ownedContainer = detailsDiv.querySelector('#plan-stat-owned-container');
-                    const unownedContainer = detailsDiv.querySelector('#plan-stat-unowned-container');
-                    const ownedGroup = detailsDiv.querySelector('#plan-stat-owned-group');
-                    const unownedGroup = detailsDiv.querySelector('#plan-stat-unowned-group');
-
-                    const isJa = lang === 'ja';
-                    const isEn = lang === 'en';
-                    const ownedLabel = isJa ? '所持' : isEn ? 'Owned' : '소지';
-                    const unownedLabel = isJa ? '未所持' : isEn ? 'Not Owned' : '미소지';
-
-                    const hasOwned = ownedCards.length > 0;
-                    const hasUnowned = unownedCards.length > 0;
+                    const planCards = sortPlanCardsBySubtype(activeCards.filter(c => (c.plan || 'sense') === plan), plan);
 
                     const planColors = {
                         sense: '#ff4d8d',
@@ -4206,29 +4389,25 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         anomaly: '#ffb300'
                     };
                     const planColor = planColors[plan] || '#ff4d8d';
-                    const ownedBg = hexToRgba(planColor, 0.08);
-                    const ownedBorder = hexToRgba(planColor, 0.12);
+                    const buildIconsHtml = (cardsList, isOwnedList) => buildPssrIconsHtml(cardsList, isOwnedList, { useOsusumeBadgeForPlan: true, useWaffleChartForPlanSubtype: true, sourceColor: planColor });
 
-                    if (hasOwned) {
+                    const ownedContainer = detailsDiv.querySelector('#plan-stat-owned-container');
+                    const ownedGroup = detailsDiv.querySelector('#plan-stat-owned-group');
+                    const unownedGroup = detailsDiv.querySelector('#plan-stat-unowned-group');
+
+                    if (planCards.length > 0) {
                         ownedGroup.style.display = 'flex';
-                        ownedGroup.querySelector('.plan-group-title').textContent = `${ownedLabel} (${ownedCards.length})`;
-                        ownedContainer.innerHTML = renderPlanSubGroupsHtml(ownedCards, true, plan, lang, buildIconsHtml, planCards);
-
-                        ownedGroup.style.cssText = `display: flex; flex-direction: column; gap: var(--pssr-title-gap); width: 100%; padding: var(--pssr-box-padding); box-sizing: border-box; background-color: ${ownedBg}; border: 1px solid ${ownedBorder}; border-radius: ${hasUnowned ? '8px 8px 0 0' : '8px'};`;
+                        const titleEl = ownedGroup.querySelector('.plan-group-title');
+                        if (titleEl) titleEl.style.display = 'none';
+                        ownedContainer.classList.add('pssr-stat-icons-container');
+                        ownedContainer.style.cssText = 'display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 0 2px; box-sizing: border-box; width: 100%;';
+                        ownedContainer.innerHTML = buildIconsHtml(planCards, null);
+                        ownedGroup.style.cssText = 'display: flex; flex-direction: column; gap: var(--pssr-title-gap); width: 100%; box-sizing: border-box; background-color: transparent; border: none; padding: 0;';
                     } else {
                         ownedGroup.style.display = 'none';
                     }
-
-                    if (hasUnowned) {
-                        unownedGroup.style.display = 'flex';
-                        unownedGroup.querySelector('.plan-group-title').textContent = `${unownedLabel} (${unownedCards.length})`;
-                        unownedContainer.innerHTML = renderPlanSubGroupsHtml(unownedCards, false, plan, lang, buildIconsHtml, planCards);
-
-                        unownedGroup.style.cssText = `display: flex; flex-direction: column; gap: var(--pssr-title-gap); width: 100%; padding: var(--pssr-box-padding); box-sizing: border-box; background-color: rgba(100, 116, 139, 0.09); border: 1px solid rgba(100, 116, 139, 0.12); border-radius: ${hasOwned ? '0 0 8px 8px' : '8px'};`;
-                    } else {
-                        unownedGroup.style.display = 'none';
-                    }
-                    detailsDiv.style.gap = (hasOwned && hasUnowned) ? '1px' : '12px';
+                    if (unownedGroup) unownedGroup.style.display = 'none';
+                    detailsDiv.style.gap = '0';
 
                     detailsDiv.style.display = 'flex';
                     detailsDiv.dataset.activePlan = plan;
@@ -4664,30 +4843,16 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
                     const activeCards = getActiveCaptureCards();
 
-                    const buildIconsHtml = (cardsList, isOwnedList) => buildPssrIconsHtml(cardsList, isOwnedList, { useOsusumeBadgeForPlan: true });
-
-                    const isJa = lang === 'ja';
-                    const isEn = lang === 'en';
-                    const ownedLabel = isJa ? '所持' : isEn ? 'Owned' : '소지';
-                    const unownedLabel = isJa ? '未所持' : isEn ? 'Not Owned' : '미소지';
-
                     let allPlansHtml = '<div style="display: flex; flex-direction: column; gap: 20px; width: 100%;">';
 
                     const plans = ['sense', 'logic', 'anomaly'];
                     plans.forEach((p, pIdx) => {
-                        const planCards = activeCards.filter(c => (c.plan || 'sense') === p);
-                        const ownedCards = planCards.filter(c => isCardOwned(c.id));
-                        const unownedCards = planCards.filter(c => !isCardOwned(c.id));
-                        ownedCards.sort(sortPssrByCharacterAndRelease);
-                        unownedCards.sort(sortPssrByCharacterAndRelease);
-
+                        const planCards = sortPlanCardsBySubtype(activeCards.filter(c => (c.plan || 'sense') === p), p);
                         const planColor = p === 'sense' ? '#ff4d8d' : p === 'logic' ? '#46a4f3' : '#ffb300';
                         const planTitle = p.toUpperCase();
+                        const buildIconsHtml = (cardsList, isOwnedList) => buildPssrIconsHtml(cardsList, isOwnedList, { useOsusumeBadgeForPlan: true, useWaffleChartForPlanSubtype: true, sourceColor: planColor });
 
                         const borderStyle = pIdx < plans.length - 1 ? 'border-bottom: 1px dashed rgba(0, 0, 0, 0.08); padding-bottom: 16px;' : '';
-
-                        const ownedBg = hexToRgba(planColor, 0.08);
-                        const ownedBorder = hexToRgba(planColor, 0.12);
 
                         allPlansHtml += `
                             <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; ${borderStyle}">
@@ -4695,35 +4860,11 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                                     <img src="icons/${p}.webp" style="width: 15px; height: 15px; object-fit: contain;">
                                     <span style="font-weight: 800; font-size: 0.85rem; color: ${planColor};">${planTitle}</span>
                                 </div>
+                                <div class="pssr-stat-icons-container" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; padding: 0 2px; box-sizing: border-box; width: 100%;">
+                                    ${buildIconsHtml(planCards, null)}
+                                </div>
+                            </div>
                         `;
-
-                        if (ownedCards.length > 0) {
-                            const groupStyle = unownedCards.length > 0
-                                ? `padding: 8px; box-sizing: border-box; background-color: ${ownedBg}; border: 1px solid ${ownedBorder}; border-radius: 8px 8px 0 0;`
-                                : `padding: 8px; box-sizing: border-box; background-color: ${ownedBg}; border: 1px solid ${ownedBorder}; border-radius: 8px;`;
-
-                            allPlansHtml += `
-                                <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; ${groupStyle}">
-                                    <div class="plan-group-title" style="font-size: 0.72rem; font-weight: 800; color: #555; padding-left: 6px; user-select: none;">${ownedLabel} (${ownedCards.length})</div>
-                                    ${renderPlanSubGroupsHtml(ownedCards, true, p, lang, buildIconsHtml, planCards)}
-                                </div>
-                            `;
-                        }
-
-                        if (unownedCards.length > 0) {
-                            const groupStyle = ownedCards.length > 0
-                                ? `padding: 8px; box-sizing: border-box; background-color: rgba(100, 116, 139, 0.09); border: 1px solid rgba(100, 116, 139, 0.12); border-radius: 0 0 8px 8px; margin-top: var(--pssr-group-gap);`
-                                : `padding: 8px; box-sizing: border-box; background-color: rgba(100, 116, 139, 0.09); border: 1px solid rgba(100, 116, 139, 0.12); border-radius: 8px;`;
-
-                            allPlansHtml += `
-                                <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; ${groupStyle}">
-                                    <div class="plan-group-title" style="font-size: 0.72rem; font-weight: 800; color: #999; padding-left: 6px; user-select: none;">${unownedLabel} (${unownedCards.length})</div>
-                                    ${renderPlanSubGroupsHtml(unownedCards, false, p, lang, buildIconsHtml, planCards)}
-                                </div>
-                            `;
-                        }
-
-                        allPlansHtml += `</div>`;
                     });
 
                     allPlansHtml += '</div>';
