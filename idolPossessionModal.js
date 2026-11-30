@@ -1442,7 +1442,7 @@ export function openIdolPossessionModal() {
                     width: 35px !important;
                 }
                 .pssr-stat-waffle-wrap {
-                    width: 73px !important;
+                    width: 74px !important;
                     height: 105px !important;
                     border-radius: 8px 0 0 8px !important;
                     padding: 5px 3px !important;
@@ -1483,7 +1483,7 @@ export function openIdolPossessionModal() {
                     border-radius: 2.5px !important;
                 }
                 .pssr-stat-waffle-wrap.subtype-waffle {
-                    width: 121px !important;
+                    width: 113px !important;
                 }
                 .pssr-stat-waffle-wrap.subtype-waffle .pssr-waffle-badge {
                     display: inline-flex !important;
