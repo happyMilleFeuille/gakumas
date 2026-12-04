@@ -329,6 +329,13 @@ export const videoList = {
     ],
     sena: [
         {
+            title: "生誕記念配信2026",
+            title_ko: "생일 라이브방송2026",
+            title_en: "Birthday stream 2026",
+            url: "https://youtu.be/qMYgbimpWbo?si=Tct4oBPsN55u5FXn",
+            date: "2026.12.07."
+        },
+        {
             title: "Cosmetic",
             url: "https://youtu.be/gS63yuCmW50?si=lmRbC71CWaLeB0MM",
             date: "2024.12.07."
