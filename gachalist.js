@@ -239,7 +239,10 @@ export function getEffectiveGachaStrategy(poolType = state.gachaType, activeConf
         rates: { ...baseStrategy.rates },
         guaranteed: { ...baseStrategy.guaranteed }
     };
-    if (poolType === 'selection') {
+    if (poolType === 'normal' && activeConfig?.id?.includes('shirube')) {
+        strategy.rates = { ...UNIT_RATES };
+        strategy.guaranteed = { ...UNIT_GUARANTEED_RATES };
+    } else if (poolType === 'selection') {
         if (activeConfig?.pssr_guaranteed) {
             strategy.guaranteed = { PSSR: 1.0, SSSR: 0, PSR: 0, SSR_CARD: 0, PR: 0, R_CARD: 0 };
         } else if (activeConfig?.ssr_guaranteed) {

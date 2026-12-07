@@ -296,6 +296,19 @@ export const UNIT_CONFIG = [
 // 통상 가챠 상세 설정 (기간별 라인업 등)
 export const NORMAL_CONFIG = [
     {
+        id: 'shirube_vol2',
+        date: '2026-12-08',
+        bannerImg: 'idols/ssrtemari_shirube1.webp',
+        pool: {
+            pssr: [
+                { id: 'ssrtemari_shirube', char: 'temari' },
+                { id: 'ssrrinami_shirube', char: 'rinami' }
+            ],
+            sssr: [],
+            sr_card: []
+        }
+    },
+    {
         id: 'ssrkanae_1st',
         date: '2026-11-16',
         bannerImg: 'idols/ssrkanae_1st1.webp',
@@ -327,7 +340,7 @@ export const NORMAL_CONFIG = [
         }
     },
     {
-        id: 'shirube',
+        id: 'shirube_vol1',
         date: '2026-09-04',
         bannerImg: 'idols/ssrmao_shirube1.webp',
         pool: {
