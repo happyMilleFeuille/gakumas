@@ -1591,7 +1591,7 @@ export const produceList = [
         },
     },
     {
-        id: "ssrrinami_shirube", name: "시루베", name_en: "Shirube", name_ja: "標", category: "shirube", osusume: "concentration", rarity: "PSSR", plan: "sense", source: "normal", releasedAt: "2026-12-08", jumpTime2: 6.2, youtube_url: "https://youtu.be/TZ7LwdN--FI?si=XeofsQAu7xHTWhvo",
+        id: "ssrrinami_shirube", name: "시루베", name_en: "Shirube", name_ja: "標", category: "shirube", osusume: "concentration", rarity: "PSSR", plan: "sense", source: "normal", releasedAt: "2026-12-08", jumpTime2: 6.1, youtube_url: "https://youtu.be/TZ7LwdN--FI?si=XeofsQAu7xHTWhvo",
         item: {
             name: "幸せの標",
             name_kr: "행복의 길잡이",

@@ -134,6 +134,7 @@ ssrrinami_3rd
 ssrrinami_campusfes
 ssrrinami_hiffes
 ssrrinami_onsen
+ssrrinami_shirube
 ssrrinami_sugarunit
 ssrrinami_summerlimited
 ssrrinami_valentinelimited
@@ -209,6 +210,7 @@ ssrtemari_campusfes
 ssrtemari_gamusyaralimited
 ssrtemari_halloweenlimited
 ssrtemari_hiffes
+ssrtemari_shirube
 ssrtemari_summer2limited
 ssrtsubame_1st
 ssrtsubame_1st10another
