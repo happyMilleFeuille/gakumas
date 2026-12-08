@@ -232,6 +232,10 @@ export function getActiveGachaConfig(poolType = state.gachaType) {
     return CURRENT_PICKUPS[poolType] || {};
 }
 
+function isNormalShirubeConfig(poolType, activeConfig) {
+    return poolType === 'normal' && Boolean(activeConfig?.id?.includes('shirube'));
+}
+
 export function getEffectiveGachaStrategy(poolType = state.gachaType, activeConfig = getActiveGachaConfig(poolType)) {
     const baseStrategy = GACHA_STRATEGIES[poolType] || GACHA_STRATEGIES.normal;
     const strategy = {
@@ -239,7 +243,7 @@ export function getEffectiveGachaStrategy(poolType = state.gachaType, activeConf
         rates: { ...baseStrategy.rates },
         guaranteed: { ...baseStrategy.guaranteed }
     };
-    if (poolType === 'normal' && activeConfig?.id?.includes('shirube')) {
+    if (isNormalShirubeConfig(poolType, activeConfig)) {
         strategy.rates = { ...UNIT_RATES };
         strategy.guaranteed = { ...UNIT_GUARANTEED_RATES };
     } else if (poolType === 'selection') {
@@ -462,6 +466,9 @@ export function getGachaPool(poolType) {
         }
     } else {
         pssrPool = produceList.filter(p => p.rarity === 'PSSR' && isInPool(p, poolType === 'unit'));
+        if (isNormalShirubeConfig(poolType, activeConfig)) {
+            pssrPool = pssrPool.filter(p => p.category === 'shirube' || p.id?.includes('shirube'));
+        }
     }
 
     // [추가] 제외 목록(exclude) 처리
