@@ -1572,8 +1572,8 @@ export const produceList = [
         item: {
             name: "飛翔の標",
             name_kr: "비상의 길잡이",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "남은 턴이 3턴 이내일 때 턴 개시 후 \n✦ param9\n✦ hpreduce1\n✦ inlesson2",
+            desc_ja: "残り3ターン以内のターン開始後、\n✦ param9\n✦ hpreduce1\n✦ inlesson2",
         },
         itemplus: {
             desc: "남은 턴이 3턴 이내일 때 턴 개시 후 \n✦ param9\n✦ hpreduce1\n✦ inlesson3",
@@ -1582,8 +1582,8 @@ export const produceList = [
         card: {
             name: "スーパースターの光",
             name_kr: "수퍼스타의 빛",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "집중이 6이상일 경우 사용 가능\n✦ concentration5\n✦ hprecovery7\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc_ja: "集中が6以上の場合、使用可\n✦ concentration5\n✦ hprecovery7\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardplus: {
             desc: "집중이 6이상일 경우 사용 가능\n✦ concentration7\n✦ hprecovery7\n <span style='color:#8B8FD8'>nooverlab limit1",
@@ -1595,8 +1595,8 @@ export const produceList = [
         item: {
             name: "幸せの標",
             name_kr: "행복의 길잡이",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "턴 개시 시 집중이 8이상일 경우\n✦ concentration7\n✦ hpreduce1\n✦ inlesson1",
+            desc_ja: "ターン開始時、集中が8以上の場合、\n✦ concentration7\n✦ hpreduce1\n✦ inlesson1",
         },
         itemplus: {
             desc: "턴 개시 시 집중이 8이상일 경우\n✦ concentration9\n✦ hpreduce1\n✦ inlesson1",
@@ -1605,8 +1605,8 @@ export const produceList = [
         card: {
             name: "私のなりたい姿",
             name_kr: "내가 되고싶은 모습",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "✦ param10 (2회)\n✦ 집중이 10이상일 경우 param3 (집중효과 2배 적용)\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc_ja: "✦ param10（2回）\n✦ 集中が10以上の場合、param3（集中効果を2倍適用）\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardplus: {
             desc: "✦ param10 (2회)\n✦ 집중이 10이상일 경우 param6 (집중효과 2배 적용)\n <span style='color:#8B8FD8'>nooverlab limit1",
