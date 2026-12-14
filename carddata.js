@@ -1112,7 +1112,7 @@ export const cardList = [
         item_effects: [{
             type: "inexam",
             jp: "レッスン開始後、 \n✦ プライド+を手札に移動 \n✦ inlesson1",
-            kr: "레슨 개시 후 \n✦ プライド+를 손패에 생성 \n✦ inlesson1",
+            kr: "레슨 개시 후 \n✦ 프라이드+를 손패에 생성 \n✦ inlesson1",
         }],
         releasedAt: "2025-06-01",
         rarity: "SSR",
@@ -1449,7 +1449,7 @@ export const cardList = [
         item_effects: [{
             type: "inexam",
             jp: "レッスン開始後、 \n✦ 静かな意志+を手札に移動 \n✦ inlesson1",
-            kr: "레슨 개시 후 \n✦ 静かな意志+를 손패에 생성 \n✦ inlesson1",
+            kr: "레슨 개시 후 \n✦ 조용한 의지+를 손패에 생성 \n✦ inlesson1",
         }],
         releasedAt: "2025-06-01",
         plan: "sense",
@@ -2581,6 +2581,27 @@ export const cardList = [
             ]
     },
     {
+        id: "visual_logic7",
+        name: "어서오렴, 린쨩",
+        name_ja: "いらっしゃい、りんちゃん",
+        type: "visual",
+        plan: "logic",
+        have: "item",
+        item_effects: [{ type: "action", trigger: ["get_logic"], triggertext: ["visual400"], stats: { visual: 30 }, targettext: ["ppoint10"], max: 2 }],
+        releasedAt: "2026-12-15",
+        rarity: "SSR",
+        extra1: "param", extra2: "ranenhance",
+        abilities:
+            [
+                "hpmax",
+                "hpmax",
+                "supportrateup",
+                "hpmax",
+                "hpmax",
+                "event_paraup"
+            ]
+    },
+    {
         id: "visual_limitedlogic1",
         name: "따뜻하네",
         name_ja: "あったかいね",
@@ -2661,7 +2682,7 @@ export const cardList = [
         item_effects: [{
             type: "inexam",
             jp: "レッスン開始後、 \n✦ 本番前夜+を手札に移動 \n✦ inlesson1",
-            kr: "레슨 개시 후 \n✦ 本番前夜+를 손패에 생성 \n✦ inlesson1",
+            kr: "레슨 개시 후 \n✦ 본방전야+를 손패에 생성 \n✦ inlesson1",
         }],
         source: "dist",
         releasedAt: "2025-06-01",
@@ -2707,7 +2728,7 @@ export const cardList = [
         releasedAt: "2025-05-16",
         plan: "anomaly",
         have: "item",
-        item_effects: [{ type: "action", trigger: ["class"], triggertext: ["visual700"], target: ["delete", "get"], targetdisplay: { ko: "카드를 선택해 삭제 후 카드(ハッピー♪)를 획득", ja: "スキルカードを選択して削除、スキルカード（ハッピー♪）を獲得", en: "select a skill card to delete, get skill card (ハッピー♪)" }, max: 2 }],
+        item_effects: [{ type: "action", trigger: ["class"], triggertext: ["visual700"], target: ["delete", "get"], targetdisplay: { ko: "카드를 선택해 삭제 후 카드(해피~♪)를 획득", ja: "スキルカードを選択して削除、スキルカード（ハッピー♪）を獲得", en: "select a skill card to delete, get skill card (ハッピー♪)" }, max: 2 }],
         rarity: "SSR",
         extra1: "param", extra2: "ranchange",
         abilities:
@@ -3368,6 +3389,27 @@ export const cardList = [
                 "supportrateup",
                 "sp_param",
                 "test",
+                "event_paraup"
+            ]
+    },
+    {
+        id: "vocal_srlogic7",
+        name: "즐겁게 고민하자",
+        name_ja: "楽しく悩もう",
+        type: "vocal",
+        releasedAt: "2026-12-15",
+        plan: "logic",
+        have: "item",
+        item_effects: [{ type: "action", trigger: ["class"], triggertext: ["vocal400"], stats: { vocal: 15 }, max: 3 }],
+        rarity: "SR",
+        extra1: "param",
+        abilities:
+            [
+                "hpmax",
+                "sp_lessonup",
+                "hpmax",
+                "hpmax",
+                "hpmax",
                 "event_paraup"
             ]
     },
