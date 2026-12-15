@@ -1421,7 +1421,7 @@ export const produceList = [
         }
     },
     {
-        id: "ssrmisuzu_4th", name: "바다 연주 럴러바이", name_en: "Ocean Lullaby", name_ja: "海奏ララバイ", osusume: "motivation", rarity: "PSSR", plan: "logic", source: "normal", jumpTime2: 7.2, releasedAt: "2026-12-15", youtube_url: "https://youtu.be/MRIGyEg6qps?si=UrU06C4EgeLbq6dQ",
+        id: "ssrmisuzu_4th", name: "바다 연주 럴러바이", name_en: "Ocean Lullaby", name_ja: "海奏ララバイ", osusume: "motivation", rarity: "PSSR", plan: "logic", source: "normal", jumpTime2: 10.0, releasedAt: "2026-12-15", youtube_url: "https://youtu.be/MRIGyEg6qps?si=UrU06C4EgeLbq6dQ",
         item: {
             name: "零れ落ちるメロディー",
             name_kr: "쏟아져 내리는 멜로디",
