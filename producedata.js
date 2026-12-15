@@ -1421,12 +1421,12 @@ export const produceList = [
         }
     },
     {
-        id: "ssrmisuzu_4th", name: "바다 연주 럴러바이", name_en: "Ocean Lullaby", name_ja: "海奏ララバイ", osusume: "motivation", rarity: "PSSR", plan: "logic", source: "normal", jumpTime2: 7.2, releasedAt: "2026-12-15",
+        id: "ssrmisuzu_4th", name: "바다 연주 럴러바이", name_en: "Ocean Lullaby", name_ja: "海奏ララバイ", osusume: "motivation", rarity: "PSSR", plan: "logic", source: "normal", jumpTime2: 7.2, releasedAt: "2026-12-15", youtube_url: "https://youtu.be/MRIGyEg6qps?si=UrU06C4EgeLbq6dQ",
         item: {
             name: "零れ落ちるメロディー",
             name_kr: "쏟아져 내리는 멜로디",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "액티브 카드 사용 시 \n✦ 덱 혹은 버림패에 있는 랜덤한 액티브 카드 2장을 손패로 이동\n✦ use1\n✦ hpreduce1\n✦ inlesson1",
+            desc_ja: "アクティブスキルカード使用時、\n✦ ランダムな山札か捨札にあるアクティブスキルカード2枚を手札に移動\n✦ use1\n✦ hpreduce1\n✦ inlesson1",
         },
         itemplus: {
             desc: "액티브 카드 사용 시 \n✦ 덱 혹은 버림패에 있는 랜덤한 액티브 카드 2장을 손패로 이동\n✦ use1\n✦ genki2\n✦ inlesson1",
@@ -1435,8 +1435,8 @@ export const produceList = [
         card: {
             name: "海底のゆりかご",
             name_kr: "해저의 요람",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "✦ use1\n✦ draw1\n✦ 4턴 후 원기의 100%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc_ja: "✦ use1\n✦ draw1\n✦ 4ターン後、元気の100%分パラメータ上昇\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardplus: {
             desc: "✦ use1\n✦ draw1\n✦ 4턴 후 원기의 130%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",

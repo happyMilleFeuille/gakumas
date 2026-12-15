@@ -2593,11 +2593,11 @@ export const cardList = [
         extra1: "param", extra2: "ranenhance",
         abilities:
             [
-                "hpmax",
-                "hpmax",
+                "percentparam",
+                "sp_param",
                 "supportrateup",
-                "hpmax",
-                "hpmax",
+                "enhance",
+                "gift",
                 "event_paraup"
             ]
     },
@@ -3405,11 +3405,11 @@ export const cardList = [
         extra1: "param",
         abilities:
             [
-                "hpmax",
+                "percentparam",
                 "sp_lessonup",
-                "hpmax",
-                "hpmax",
-                "hpmax",
+                "sp_param",
+                "class",
+                "get_motivation",
                 "event_paraup"
             ]
     },
