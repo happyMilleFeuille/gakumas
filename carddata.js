@@ -3406,8 +3406,8 @@ export const cardList = [
         abilities:
             [
                 "percentparam",
-                "sp_lessonup",
                 "sp_param",
+                "supportrateup",
                 "class",
                 "get_motivation",
                 "event_paraup"
