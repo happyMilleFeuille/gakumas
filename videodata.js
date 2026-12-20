@@ -293,6 +293,14 @@ export const videoList = {
         },
     ],
     hiro: [
+
+        {
+            title: "生誕記念配信2026",
+            title_ko: "생일 라이브방송2026",
+            title_en: "Birthday stream 2026",
+            url: "https://youtu.be/yDKgHEyanGs?si=3nupnqcgkJObdML-",
+            date: "2026.12.21."
+        },
         {
             title: "コンテンポラリのダンス",
             title_ko: "컨템포러리 댄스",
