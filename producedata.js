@@ -2317,7 +2317,7 @@ export const produceList = [
             desc_ja: "未確認",
         },
         itemplus: {
-            desc: "레슨 개시 시\n✦ motivation1\n✦ 다음에 사용하는「전해져라~~~앗!」의 효과를 1회 더 발동 (1회)\n✦ inlesson1",
+            desc: "레슨 개시 시\n✦ motivation1\n✦ 다음에 사용하는 「전해져라~~~앗!」의 효과를 1회 더 발동 (1회)\n✦ inlesson1",
             desc_ja: "レッスン開始時、\n✦ motivation1\n✦ 次に使用する「伝われ～～～っ！」の効果をもう1回発動（1回）\n✦ inlesson1",
         },
         card: {
