@@ -218,6 +218,7 @@ export const skillCardList = {
     "logic-ssrume_gomywaylimited": { type: "active", attrs: ["goodimpression"], rarity: "SSR", isKyoukaOnly: true },
     "logic-ssrsaki_halloween2limited": { type: "mental", attrs: [], rarity: "SSR", isKyoukaOnly: true },
     "logic-ssrchina_shirube": { type: "active", attrs: ["genki"], rarity: "SSR", isKyoukaOnly: true },
+    "logic-ssrmisuzu_4th": { type: "active", attrs: [], rarity: "SSR", isKyoukaOnly: true },
 
     "logic-ssrume_3rdprima": { type: "mental", attrs: [""], rarity: "Legend", primastella: true },
     "logic-ssrsaki_3rdprima": { type: "mental", attrs: ["goodimpression"], rarity: "Legend", primastella: true },

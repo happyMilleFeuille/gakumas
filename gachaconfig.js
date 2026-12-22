@@ -5,6 +5,58 @@ export const CURRENT_PICKUPS = {
 
 // 페스 가챠 상세 설정
 export const FES_CONFIG = [
+    /*   {
+           id: 'ssrsumika_hiffes',
+           date: '2027-01-04',
+           bannerImg: 'idols/ssrsumika_hiffes1.webp',
+           pickupRate: 0.015,
+           pool: {
+               pssr: ['ssrsumika_hiffes'],
+               sssr: [''],
+               sr_card: [],
+           },
+           exclude: {
+               pssr: ['ssrkotone_hiffes', 'ssrume_hiffes'],
+               sssr: []
+           }
+       },
+       {
+           id: 'ssrmao_hiffes',
+           date: '2027-01-04',
+           bannerImg: 'idols/ssrmao_hiffes1.webp',
+           pickupRate: 0.015,
+           pool: {
+               pssr: ['ssrmao_hiffes'],
+               sssr: [''],
+               sr_card: [],
+           },
+           exclude: {
+               pssr: ['ssrkotone_hiffes', 'ssrume_hiffes'],
+               sssr: []
+           }
+       },*/
+    {
+        id: 'ssrume_hiffes',
+        date: '2026-12-26',
+        bannerImg: 'idols/ssrume_hiffes1.webp',
+        pickupRate: 0.015,
+        pool: {
+            pssr: ['ssrume_hiffes'],
+            sssr: ['dance_feslogic2'],
+            sr_card: [],
+        },
+    },
+    {
+        id: 'ssrkotone_hiffes',
+        date: '2026-12-26',
+        bannerImg: 'idols/ssrkotone_hiffes1.webp',
+        pickupRate: 0.015,
+        pool: {
+            pssr: ['ssrkotone_hiffes'],
+            sssr: ['dance_feslogic2'],
+            sr_card: [],
+        },
+    },
     {
         id: 'ssrmisuzu_hiffes',
         date: '2026-11-06',

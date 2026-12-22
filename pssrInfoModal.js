@@ -517,12 +517,14 @@ const getLocalizedItem = (item) => {
     if (Array.isArray(item)) {
         return {
             name: item[0] || '',
+            origName: '',
             desc: item[1] || '',
             referimage: null
         };
     }
     let name = '';
     let desc = '';
+    const origName = item.name_ja || item.name || '';
     if (state.currentLang === 'en') {
         name = item.name_en || item.name_ja || item.name || '';
         desc = (item.desc_en || item.desc_ja || item.desc || '').replace(/\n/g, '<br>');
@@ -533,13 +535,14 @@ const getLocalizedItem = (item) => {
         name = item.name_kr || item.name || '';
         desc = (item.desc || '').replace(/\n/g, '<br>');
     }
-    return { name, desc, referimage: item.referimage };
+    return { name, origName, desc, referimage: item.referimage };
 };
 
 const getLocalizedCustomItem = (item) => {
     if (!item) return null;
     let name = '';
     let desc = '';
+    const origName = item.name?.ja || '';
     if (item.name) {
         if (state.currentLang === 'en') {
             name = item.name.en || item.name.ja || item.name.ko || '';
@@ -558,7 +561,15 @@ const getLocalizedCustomItem = (item) => {
             desc = (item.desc.ko || item.desc.ja || '').replace(/\n/g, '<br>');
         }
     }
-    return { name, desc, cost: item.cost || '' };
+    return { name, origName, desc, cost: item.cost || '' };
+};
+
+const formatSkillCardName = (name, origName) => {
+    if (!name) return '';
+    if (state.currentLang === 'ko' && origName && origName !== name) {
+        return `<span class="pssr-info-modal-detail-name-orig" lang="ja">${origName}</span>${name}`;
+    }
+    return name;
 };
 
 const getBadgeText = (isPlus) => {
@@ -886,10 +897,12 @@ export function showProduceCardInfoModal(card, personalColor) {
     const itemPlusData = getLocalizedItem(card.itemplus);
 
     const name1 = itemData ? itemData.name : getDefaultItemName(false);
+    const origName1 = itemData ? itemData.origName : '';
     const rawDesc1 = itemData ? itemData.desc : getDefaultDescText();
     const desc1 = formatDescLines(replaceDescIcons(rawDesc1), personalColor);
 
     const name2 = (itemPlusData ? itemPlusData.name : '') || (name1 ? name1 + '+' : getDefaultItemName(true));
+    const origName2 = (itemPlusData ? itemPlusData.origName : '') || (origName1 ? origName1 + '+' : '');
     const desc2Raw = itemPlusData ? itemPlusData.desc : (itemData ? itemData.desc : getDefaultDescText());
     const desc2 = formatDescLines(replaceDescIcons(diffStrings(rawDesc1, desc2Raw)), personalColor);
 
@@ -1052,18 +1065,22 @@ export function showProduceCardInfoModal(card, personalColor) {
     const cardPlusData = getLocalizedItem(card.cardplus);
 
     const cardName1 = cardData ? cardData.name : '';
+    const cardOrigName1 = cardData ? cardData.origName : '';
     const rawCardDesc1 = cardData ? cardData.desc : '';
     const cardDesc1 = formatDescLines(replaceDescIcons(rawCardDesc1), personalColor);
     const cardName2 = (cardPlusData ? cardPlusData.name : '') || (cardName1 ? cardName1 + '+' : '');
+    const cardOrigName2 = (cardPlusData ? cardPlusData.origName : '') || (cardOrigName1 ? cardOrigName1 + '+' : '');
     const cardDesc2Raw = cardPlusData ? cardPlusData.desc : (cardData ? cardData.desc : '');
     const cardDesc2 = formatDescLines(replaceDescIcons(diffStrings(rawCardDesc1, cardDesc2Raw)), personalColor);
 
     const card2Data = getLocalizedItem(card.cardsecond);
     const card2PlusData = getLocalizedItem(card.cardsecondplus);
     const card2Name1 = card2Data ? card2Data.name : '';
+    const card2OrigName1 = card2Data ? card2Data.origName : '';
     const rawCard2Desc1 = card2Data ? card2Data.desc : '';
     const card2Desc1 = formatDescLines(replaceDescIcons(rawCard2Desc1), personalColor);
     const card2Name2 = (card2PlusData ? card2PlusData.name : '') || (card2Name1 ? card2Name1 + '+' : '');
+    const card2OrigName2 = (card2PlusData ? card2PlusData.origName : '') || (card2OrigName1 ? card2OrigName1 + '+' : '');
     const card2Desc2Raw = card2PlusData ? card2PlusData.desc : (card2Data ? card2Data.desc : '');
     const card2Desc2 = formatDescLines(replaceDescIcons(diffStrings(rawCard2Desc1, card2Desc2Raw)), personalColor);
 
@@ -1080,7 +1097,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="${planIcons.icon0}" alt="Plan Item 0" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-train-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                ${cardName1 ? `<div class="pssr-info-modal-detail-name">${cardName1}</div>` : ''}
+                                ${cardName1 ? `<div class="pssr-info-modal-detail-name">${formatSkillCardName(cardName1, cardOrigName1)}</div>` : ''}
                                 <div class="pssr-info-modal-detail-desc">${cardDesc1}</div>
                             </div>
                         </div>
@@ -1095,7 +1112,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="${planIcons.icon3}" alt="Plan Item 3" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-train-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                ${cardName2 ? `<div class="pssr-info-modal-detail-name">${cardName2}</div>` : ''}
+                                ${cardName2 ? `<div class="pssr-info-modal-detail-name">${formatSkillCardName(cardName2, cardOrigName2)}</div>` : ''}
                                 <div class="pssr-info-modal-detail-desc">${cardDesc2}</div>
                             </div>
                         </div>
@@ -1114,7 +1131,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="${planIcons.second0}" alt="Second Item 0" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-train6-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                ${card2Name1 ? `<div class="pssr-info-modal-detail-name">${card2Name1}</div>` : ''}
+                                ${card2Name1 ? `<div class="pssr-info-modal-detail-name">${formatSkillCardName(card2Name1, card2OrigName1)}</div>` : ''}
                                 <div class="pssr-info-modal-detail-desc">${card2Desc1}</div>
                             </div>
                         </div>
@@ -1129,7 +1146,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="${planIcons.second3}" alt="Second Item 6" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-train6-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                ${card2Name2 ? `<div class="pssr-info-modal-detail-name">${card2Name2}</div>` : ''}
+                                ${card2Name2 ? `<div class="pssr-info-modal-detail-name">${formatSkillCardName(card2Name2, card2OrigName2)}</div>` : ''}
                                 <div class="pssr-info-modal-detail-desc">${card2Desc2}</div>
                             </div>
                         </div>
@@ -1140,7 +1157,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="idols/${(card.plan || '').toLowerCase()}/${card.id}token.webp" alt="Token Card Icon" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-token-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                <div class="pssr-info-modal-detail-name">${tokenCardData.name}</div>
+                                <div class="pssr-info-modal-detail-name">${formatSkillCardName(tokenCardData.name, tokenCardData.origName)}</div>
                                 <div class="pssr-info-modal-detail-desc">${tokenDesc}</div>
                             </div>
                         </div>
@@ -1165,7 +1182,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                         <div class="pssr-info-modal-detail-row" style="background-color: ${personalColor}1a; border-color: ${personalColor}33;">
                             <img src="idols/${(card.plan || '').toLowerCase()}/${card.id}prima.webp" alt="Prima Card Icon" class="pssr-info-modal-item-icon" onerror="this.closest('.pssr-info-modal-prima-block').style.display='none';">
                             <div class="pssr-info-modal-detail-content">
-                                <div class="pssr-info-modal-detail-name">${primaName}</div>
+                                <div class="pssr-info-modal-detail-name">${formatSkillCardName(primaName, primaCardData.origName)}</div>
                                 <div class="pssr-info-modal-detail-desc">${primaDesc}</div>
                             </div>
                         </div>
@@ -1186,7 +1203,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                             <img src="${cardImg}" alt="Custom 1 Icon" class="pssr-info-modal-item-icon" onerror="this.onerror=null; this.src='${fallbackImg}';">
                             <div class="pssr-info-modal-detail-content">
                                 <div class="pssr-info-modal-detail-name">
-                                    ${custom1Data.name}
+                                    ${formatSkillCardName(custom1Data.name, custom1Data.origName)}
                                     <span class="pssr-info-modal-custom-cost-badge" style="background-color: ${personalColor};">${custom1Data.cost} Pt</span>
                                 </div>
                                 <div class="pssr-info-modal-detail-desc">${descHtml}</div>
@@ -1207,7 +1224,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                             <img src="${cardImg}" alt="Custom 2 Icon" class="pssr-info-modal-item-icon" onerror="this.onerror=null; this.src='${fallbackImg}';">
                             <div class="pssr-info-modal-detail-content">
                                 <div class="pssr-info-modal-detail-name">
-                                    ${custom2Data.name}
+                                    ${formatSkillCardName(custom2Data.name, custom2Data.origName)}
                                     <span class="pssr-info-modal-custom-cost-badge" style="background-color: ${personalColor};">${custom2Data.cost} Pt</span>
                                 </div>
                                 <div class="pssr-info-modal-detail-desc">${descHtml}</div>
@@ -1277,7 +1294,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                                 ${referHtml1}
                             </div>
                             <div class="pssr-info-modal-detail-content">
-                                <div class="pssr-info-modal-detail-name">${name1}</div>
+                                <div class="pssr-info-modal-detail-name">${formatSkillCardName(name1, origName1)}</div>
                                 <div class="pssr-info-modal-detail-desc">${desc1}</div>
                             </div>
                         </div>
@@ -1298,7 +1315,7 @@ export function showProduceCardInfoModal(card, personalColor) {
                                 ${referHtml2}
                             </div>
                             <div class="pssr-info-modal-detail-content">
-                                <div class="pssr-info-modal-detail-name">${name2}</div>
+                                <div class="pssr-info-modal-detail-name">${formatSkillCardName(name2, origName2)}</div>
                                 <div class="pssr-info-modal-detail-desc">${desc2}</div>
                             </div>
                         </div>
@@ -1312,6 +1329,7 @@ export function showProduceCardInfoModal(card, personalColor) {
     document.body.appendChild(modal);
 
     modal.querySelectorAll('.pssr-info-modal-detail-name').forEach((element) => {
+        if (element.querySelector('.pssr-info-modal-detail-name-orig')) return;
         if (/[\u3040-\u30ff]/u.test(element.textContent || '')) {
             element.lang = 'ja';
         }

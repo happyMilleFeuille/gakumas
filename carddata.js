@@ -1790,6 +1790,28 @@ export const cardList = [
             ]
     },
     {
+        id: "dance_feslogic2",
+        name: "장난치기 찬스♪",
+        name_ja: "いたずらチャンス♪",
+        type: "dance",
+        plan: "logic",
+        have: "item",
+        item_effects: [{ type: "action", trigger: ["sp"], triggertext: ["ppoint200"], stats: { dance: 35 }, target: ["delete", "get"], targetdisplay: { ko: "카드를 선택해 삭제 후 카드(R)를 선택해 획득", ja: "スキルカードを選択して削除、スキルカード（R）を選択して獲得", en: "select a skill card to delete, select a skill card (R) to get" }, max: 2 }],
+        releasedAt: "2026-12-26",
+        source: "limited_f",
+        rarity: "SSR",
+        extra1: "param", extra2: "ranenhance",
+        abilities:
+            [
+                "hpmax",
+                "hpmax",
+                "supportrateup",
+                "hpmax",
+                "hpmax",
+                "event_paraup"
+            ]
+    },
+    {
         id: "dance_anomaly1",
         name: "기다리렴!",
         name_ja: "待ちなさーい!",

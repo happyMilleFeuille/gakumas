@@ -222,6 +222,16 @@ html[lang="ja"] .pssr-info-modal-detail-name,
     font-weight: 700;
 }
 
+.pssr-info-modal-detail-name-orig {
+    display: block;
+    font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #888888;
+    line-height: 1.2;
+    margin-bottom: 1px;
+}
+
 .pssr-info-modal-detail-desc {
     font-size: 0.85rem;
     color: #555555;
@@ -621,6 +631,10 @@ html[lang="ja"] .pssr-info-modal-detail-name,
     .pssr-info-modal-detail-name {
         font-size: 0.64rem;
         padding-right: 8px;
+    }
+
+    .pssr-info-modal-detail-name-orig {
+        font-size: 0.46rem;
     }
 
     .pssr-info-modal-detail-desc {

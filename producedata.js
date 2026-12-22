@@ -466,11 +466,11 @@ export const produceList = [
         item: {
             name: "内なる光の耳飾り",
             name_kr: "내면의 빛이 담긴 귀걸이",
-            desc: "턴 개시 후 호조상태일 경우\n✦ concentration2\n✦ genki1\n✦ inlesson2",
+            desc: "턴 개시 후 호조 상태일 경우\n✦ concentration2\n✦ genki1\n✦ inlesson2",
             desc_ja: "ターン開始後、好調状態の場合、\n✦ concentration2\n✦ genki1\n✦ inlesson2",
         },
         itemplus: {
-            desc: "턴 개시 후 호조상태일 경우\n✦ concentration3\n✦ genki1\n✦ inlesson2",
+            desc: "턴 개시 후 호조 상태일 경우\n✦ concentration3\n✦ genki1\n✦ inlesson2",
             desc_ja: "ターン開始後、好調状態の場合、\n✦ concentration3\n✦ genki1\n✦ inlesson2",
         },
         card: {
@@ -668,7 +668,7 @@ export const produceList = [
         primacard: {
             name: "好きを集める一番星",
             name_kr: "호감과 사랑을 모으는 첫 번째 별",
-            desc: "startingcard \n✦ concentration7\n✦ use1\n✦ 덱 혹은 버림패에 있는 랜덤한 카드를 2장 선택해 덱의 맨 앞으로 이동\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc: "startingcard \n✦ concentration7\n✦ use1\n✦ 덱 혹은 버림패에 있는 카드를 2장 선택해 덱의 맨 앞으로 이동\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "startingcard \n✦ concentration7\n✦ use1\n✦ 山札か捨札にあるスキルカードを2枚まで選択し、山札の一番上に移動\n <span style='color:#8B8FD8'>nooverlab limit1",
         }
     },
@@ -997,11 +997,11 @@ export const produceList = [
         item: {
             name: "止まない風",
             name_kr: "멈추지 않는 바람",
-            desc: "턴 개시 시 \n✦ 전력치 증가량 증가+25% (1턴)\n✦ 온존으로 지침 변경\n✦ genki2\n✦ 강화상태 코스트 증가 1턴",
+            desc: "턴 개시 시 \n✦ 전력치 증가량 증가+25% (1턴)\n✦ 온존으로 지침 변경\n✦ genki2\n✦ 강화 상태 코스트 증가 1턴",
             desc_ja: "ターン開始時、\n✦ 全力値増加量増加+25%（1ターン）\n✦ 温存に変更\n✦ genki2\n✦ 強化状態コスト増加1ターン",
         },
         itemplus: {
-            desc: "턴 개시 시 \n✦ 전력치 증가량 증가+40% (1턴)\n✦ 온존으로 지침 변경\n✦ genki2\n✦ 강화상태 코스트 증가 1턴",
+            desc: "턴 개시 시 \n✦ 전력치 증가량 증가+40% (1턴)\n✦ 온존으로 지침 변경\n✦ genki2\n✦ 강화 상태 코스트 증가 1턴",
             desc_ja: "ターン開始時、\n✦ 全力値増加量増加+40%（1ターン）\n✦ 温存に変更\n✦ genki2\n✦ 強化状態コスト増加1ターン",
         },
         card: {
@@ -1204,11 +1204,11 @@ export const produceList = [
         item: {
             name: "世界を魅了する姿",
             name_kr: "세계를 매료시키는 모습",
-            desc: "남은 턴이 4턴 이내일 때 턴 개시 후\n✦ genki1\n✦ 제외에 있는 「사냥감은 당신」 1장을 손패로 이동\n✦ hpreduce1\n✦ 강화상태 코스트 증가 1턴\n✦ inlesson4",
+            desc: "남은 턴이 4턴 이내일 때 턴 개시 후\n✦ genki1\n✦ 제외에 있는 「사냥감은 당신」 1장을 손패로 이동\n✦ hpreduce1\n✦ 강화 상태 코스트 증가 1턴\n✦ inlesson4",
             desc_ja: "残り4ターン以内のターン開始後、\n✦ genki1\n✦ 除外にある「獲物はあなた」1枚を手札に移動\n✦ hpreduce1\n✦ 強化状態コスト増加1ターン\n✦ inlesson4",
         },
         itemplus: {
-            desc: "남은 턴이 5턴 이내일 때 턴 개시 후\n✦ genki2\n✦ 제외에 있는 「사냥감은 당신」 1장을 손패로 이동\n✦ hpreduce1\n✦ 강화상태 코스트 증가 1턴\n✦ inlesson5",
+            desc: "남은 턴이 5턴 이내일 때 턴 개시 후\n✦ genki2\n✦ 제외에 있는 「사냥감은 당신」 1장을 손패로 이동\n✦ hpreduce1\n✦ 강화 상태 코스트 증가 1턴\n✦ inlesson5",
             desc_ja: "残り5ターン以内のターン開始後、\n✦ genki2\n✦ 除外にある「獲物はあなた」1枚を手札に移動\n✦ hpreduce1\n✦ 強化状態コスト増加1ターン\n✦ inlesson5",
         },
         card: {
@@ -1498,11 +1498,11 @@ export const produceList = [
         item: {
             name: "アニメイト装備",
             name_kr: "애니메이트 장비",
-            desc: "2턴마다 호조상태일 경우\n✦ 호조의 40%만큼 집중 증가\n✦ concentration1\n✦ inlesson2",
+            desc: "2턴마다 호조 상태일 경우\n✦ 호조의 40%만큼 집중 증가\n✦ concentration1\n✦ inlesson2",
             desc_ja: "2ターンごとに、好調状態の場合、\n✦ 好調の40%分集中増加\n✦ concentration1\n✦ inlesson2",
         },
         itemplus: {
-            desc: "2턴마다 호조상태일 경우\n✦ 호조의 50%만큼 집중 증가\n✦ concentration1\n✦ genki3\n✦ inlesson2",
+            desc: "2턴마다 호조 상태일 경우\n✦ 호조의 50%만큼 집중 증가\n✦ concentration1\n✦ genki3\n✦ inlesson2",
             desc_ja: "2ターンごとに、好調状態の場合、\n✦ 好調の50%分集中増加\n✦ concentration1\n✦ genki3\n✦ inlesson2",
         },
         card: {
@@ -1738,11 +1738,11 @@ export const produceList = [
         card: {
             name: "夢はまだ続く",
             name_kr: "꿈은 아직 계속된다",
-            desc: "호조상태일 경우 사용 가능 \n✦ 호조의 100%만큼 파라미터 상승\n✦ goodcondition1\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
+            desc: "호조 상태일 경우 사용 가능 \n✦ 호조의 100%만큼 파라미터 상승\n✦ goodcondition1\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
             desc_ja: "好調状態の場合、使用可 \n✦ 好調の100%分パラメータ上昇\n✦ goodcondition1\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
         },
         cardplus: {
-            desc: "호조상태일 경우 사용 가능 \n✦ 호조의 150%만큼 파라미터 상승\n✦ goodcondition3\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
+            desc: "호조 상태일 경우 사용 가능 \n✦ 호조의 150%만큼 파라미터 상승\n✦ goodcondition3\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
             desc_ja: "好調状態の場合、使用可 \n✦ 好調の150%分パラメータ上昇\n✦ goodcondition3\n✦ use1\n <span style='color:#8B8FD8'>nooverlab",
         },
     },
@@ -2268,7 +2268,145 @@ export const produceList = [
             desc_ja: "✦goodimpression3\n✦ 除外にあるスキルカードが7枚以上の場合、goodimpression5 \n✦ 除外にあるスキルカードが11枚以上の場合、好印象の280%分パラメータ上昇\n <span style='color:#8B8FD8'>nooverlab",
         }
     },
+    {
+        id: "ssrume_hiffes", name: "가라쿠타 로드", name_ja: "ガラクタロード", name_en: "GARAKUTA ROAD", category: "hif", osusume: "goodcondition", rarity: "PSSR", youtube_url: "https://youtu.be/O9oCfxSJXTY?si=52fg2ny6E-8hIYe8", plan: "sense", jumpTime2: 8.3, source: "limited_f", releasedAt: "2026-12-26",
+        item: {
+            name: "燃え上がる輝き",
+            name_kr: "뜨겁게 타오르는 반짝임",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        itemplus: {
+            desc: "호조 상태일 경우 호조 효과의 카드를 2회 사용할 때마다\n✦ 「여러분을 푹 빠지게 (반짝임)」을 덱의 맨 앞에 생성\n✦ genki1",
+            desc_ja: "好調状態の場合、好調効果のスキルカードを2回使用するごとに、\n✦ 「皆さんを夢中に（輝）」を山札の一番上に生成\n✦ genki1",
+        },
+        card: {
+            name: "叶えた夢は、いまも",
+            name_kr: "이루었던 꿈은 지금도",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardplus: {
+            desc: "호조가 20턴 이상일 경우 사용 가능\n✦ genki9\n✦ concentration2\n✦ goodconditionz2\n✦ 제외에 있는 「여러분을 푹 빠지게 (반짝임)」 1장마다 호조 1턴\n✦ 재연 : 남은 턴이 3턴 이내일 때 턴 개시 후 자신을 재사용 (최대 3회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "好調が20ターン以上の場合、使用可\n✦ genki9\n✦ concentration2\n✦ goodconditionz2\n✦ 除外にある「皆さんを夢中に（輝）」1枚につき、goodcondition1\n✦ 再演：残り3ターン以内のターン開始後、自身を再使用（3回まで・ターン内1回まで）\n <span style='color:#8B8FD8'>　nooverlab limit1",
+        },
+        cardsecond: {
+            name: "皆さんを夢中に",
+            name_kr: "여러분을 푹 빠지게",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardsecondplus: {
+            desc: "✦ use1\n✦ 이후 5회까지「여러분을 푹 빠지게 (반짝임)」 사용 시 호조 3턴\n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc_ja: "✦ use1\n✦ 以降5回まで、「皆さんを夢中に（輝）」使用時、好調3ターン\n <span style='color:#8B8FD8'>	nooverlab limit1",
+        },
+        tokencard: {
+            name: "皆さんを夢中に（輝）",
+            name_kr: "여러분을 푹 빠지게 (반짝임)",
+            desc: "집중 소비 1\n✦ genki2\n✦ use1\n✦ draw1\n✦ 호조가 10턴 이상일 경우 param1 (제외에 있는 「여러분을 푹 빠지게 (반짝임)」 1장마다 파라미터+4)\n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "集中消費1\n✦ genki2\n✦ use1\n✦ draw1\n✦ 好調が10ターン以上の場合、param1（除外にある「皆さんを夢中に（輝）」1枚につき、パラメータ+4）\n <span style='color:#8B8FD8'>　nooverlab limit1",
+        }
 
+    },
+    {
+        id: "ssrkotone_hiffes", name: "가라쿠타 로드", name_ja: "ガラクタロード", name_en: "GARAKUTA ROAD", category: "hif", osusume: "motivation", rarity: "PSSR", youtube_url: "https://youtu.be/O9oCfxSJXTY?si=52fg2ny6E-8hIYe8", plan: "logic", jumpTime2: 8.3, source: "limited_f", releasedAt: "2026-12-26",
+        item: {
+            name: "夢中にさせる輝き",
+            name_kr: "빠져들게 만드는 반짝임",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        itemplus: {
+            desc: "레슨 개시 시\n✦ motivation1\n✦ 다음에 사용하는「전해져라~~~앗!」의 효과를 1회 더 발동 (1회)\n✦ inlesson1",
+            desc_ja: "レッスン開始時、\n✦ motivation1\n✦ 次に使用する「伝われ～～～っ！」の効果をもう1回発動（1回）\n✦ inlesson1",
+        },
+        card: {
+            name: "夢みたいな現実",
+            name_kr: "꿈만 같은 현실",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardplus: {
+            desc: "✦ genki4 (의욕 효과 1.6배 적용)\n✦ hprecovery2\n✦ 재연 : 2턴 마다 의욕이 12이상일 경우 자신을 재사용 (최대 2회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "✦ genki4（やる気効果を1.6倍適用）\n✦ hprecovery2\n✦ 再演：2ターンごとに、やる気が12以上の場合、自身を再使用（2回まで・ターン内1回まで）\n <span style='color:#8B8FD8'>　nooverlab limit1",
+        },
+        cardsecond: {
+            name: "伝われ～～～っ！",
+            name_kr: "전해져라~~~앗!",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardsecondplus: {
+            desc: "✦ motivation2\n✦ 턴 추가+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc_ja: "✦ motivation2\n✦ ターン追加+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
+        }
+    },/*
+    {
+        id: "ssrmao_hiffes", name: "가라쿠타 로드", name_ja: "ガラクタロード", name_en: "GARAKUTA ROAD", category: "hif", osusume: "goodimpression", rarity: "PSSR", youtube_url: "https://youtu.be/O9oCfxSJXTY?si=52fg2ny6E-8hIYe8", plan: "logic", jumpTime2: 8.3, source: "limited_f", releasedAt: "2027-01-04",
+        item: {
+            name: "トップスターの輝き",
+            name_kr: "톱스타의 반짝임",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        itemplus: {
+            desc: "직접 효과로 의욕이 2회 증가 시 \n✦ 호인상 증가량 추가+1 (1턴)\n✦ hprecovery1\n✦ 고정genki3\n✦ 의욕 소비 1",
+            desc_ja: "直接効果でやる気が2回増加時、\n✦ 好印象増加量追加+1（1ターン）\n✦ hprecovery1\n✦ 固定genki3\n✦ やる気消費1",
+        },
+        card: {
+            name: "ぜんぶを掴み取って",
+            name_kr: "전부를 거머쥐어서",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardplus: {
+            desc: "✦ motivation2\n✦ 호인상 강화+30% (1턴)\n✦ 다음 턴 draw1\n✦ 재연 : 직접 효과로 호인상이 증가 후 호인상이 10이상일 경우 자신을 재사용 (최대 5회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "✦ motivation2\n✦ 好印象強化+30%（1ターン）\n✦ 次のターン、draw1\n✦ 再演：直接効果で好印象が増加後、好印象が10以上の場合、自身を再使用（5回まで・ターン内1回まで）\n <span style='color:#8B8FD8'>　nooverlab limit1",
+        },
+        cardsecond: {
+            name: "走り続ける姿",
+            name_kr: "달려 나아가는 모습",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardsecondplus: {
+            desc: "호인상이 10이상일 경우 사용 가능\n✦ use1\n✦ 이후 직접효과로 호인상이 7이상 증가할 시 호인상의 240%만큼 파라미터 상승\n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc_ja: "好印象が10以上の場合、使用可\n✦ use1\n✦ 以降、直接効果で好印象が7以上増加後、好印象の240%分パラメータ上昇\n <span style='color:#8B8FD8'> nooverlab limit1",
+        }
+    },
+    {
+        id: "ssrsumika_hiffes", name: "가라쿠타 로드", name_ja: "ガラクタロード", name_en: "GARAKUTA ROAD", category: "hif", osusume: "fullpower", rarity: "PSSR", youtube_url: "https://youtu.be/O9oCfxSJXTY?si=52fg2ny6E-8hIYe8", plan: "anomaly", jumpTime2: 8.1, source: "limited_f", releasedAt: "2027-01-04",
+        item: {
+            name: "踏み出した輝き",
+            name_kr: "발걸음을 내디딘 반짝임",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        itemplus: {
+            desc: "레슨 개시 후\n✦ 온존으로 지침 변경\n✦ 전력치 증가량 추가+5 (2턴)\n✦ genki10\n✦ 전력 변경 불가 2턴\n✦ 슬럼프 2턴\n✦ 현재 턴 종료 시 덱 혹은 버림패에 있는 카드를 2장 선택해 덱의 맨 앞으로 이동\n✦ inlesson1",
+            desc_ja: "レッスン開始後、\n✦ 温存に変更\n✦ 全力値増加量追加+5（2ターン）\n✦ genki10\n✦ 全力変更不可2ターン\n✦ スランプ2ターン\n✦ このターンのターン終了時、山札か捨札にあるスキルカードを2枚まで選択し、保存に移動\n✦ inlesson1",
+        },
+        card: {
+            name: "未来に向かうために",
+            name_kr: "미래로 향하기 위해",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardplus: {
+            desc: "✦ 누계 전력치의 120%만큼 파라미터 상승\n✦ 재연 : 턴 개시 시 지침이 전력일 경우 자신을 재사용 (최대 2회・턴 내 1회 제한)\n✦ 성장 : 자신을 사용 후 전력으로 지침을 변경한 횟수가 2회 이상일 경우 자신의 파라미터 상승 횟수 증가+1 (최대 2회)\n<span style = 'color:#8B8FD8'>nooverlab limit1",
+            desc_ja: "✦ 累計全力値の120%分パラメータ上昇\n✦ 再演：ターン開始時、全力の場合、自身を再使用（2回まで・ターン内1回まで）\n✦ 成長：自信使用後、全力になった回数が2回以上の場合、自身のパラメータ上昇回数増加+1（2回まで）\n<span style = 'color:#8B8FD8'>nooverlab limit1",
+        },
+        cardsecond: {
+            name: "楽しさをみんなにも",
+            name_kr: "즐거움을 모두에게도",
+            desc: "미확인",
+            desc_ja: "未確認",
+        },
+        cardsecondplus: {
+            desc: "startingcard\n✦ fullpower1\n✦ draw1\n✦ use1\n✦ 다음 턴 fullpower1・draw1\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc_ja: "startingcard\n✦ fullpower1\n✦ draw1\n✦ use1\n✦ 次のターン、fullpower1・draw1\n <span style='color:#8B8FD8'>nooverlab limit1",
+        }
+    },*/
 
 
 
@@ -2476,11 +2614,11 @@ export const produceList = [
         card: {
             name: "はじめてのラムネ",
             name_kr: "처음 먹는 라무네",
-            desc: "호조상태일 경우 사용 가능\n✦ param9\n✦ 호조의 200%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc: "호조 상태일 경우 사용 가능\n✦ param9\n✦ 호조의 200%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "好調状態の場合、使用可\n✦ param9\n✦ 好調の200%分パラメータ上昇\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardplus: {
-            desc: "호조상태일 경우 사용 가능\n✦ param12\n✦ 호조의 300%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc: "호조 상태일 경우 사용 가능\n✦ param12\n✦ 호조의 300%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "好調状態の場合、使用可\n✦ param12\n✦ 好調の300%分パラメータ上昇\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardcustom: {
@@ -2488,7 +2626,7 @@ export const produceList = [
                 name: { ko: "효과 변경", ja: "効果変更" },
                 cost: "100",
                 desc: {
-                    ko: "호조상태일 경우 사용 가능\n✦ param12 (호조 효과 3배 적용)\n✦ 호조의 300%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
+                    ko: "호조 상태일 경우 사용 가능\n✦ param12 (호조 효과 3배 적용)\n✦ 호조의 300%만큼 파라미터 상승\n <span style='color:#8B8FD8'>nooverlab limit1",
                     ja: "好調状態の場合、使用可\n✦ param12（好調効果を3倍適用）\n✦ 好調の300%分パラメータ上昇\n <span style='color:#8B8FD8'>nooverlab limit1",
                 },
             },
@@ -2496,7 +2634,7 @@ export const produceList = [
                 name: { ko: "스킬카드 사용 수+", ja: "スキルカード使用数+" },
                 cost: "100",
                 desc: {
-                    ko: "호조상태일 경우 사용 가능\n✦ param12\n✦ 호조의 300%만큼 파라미터 상승\n✦ use1\n <span style='color:#8B8FD8'>nooverlab limit1",
+                    ko: "호조 상태일 경우 사용 가능\n✦ param12\n✦ 호조의 300%만큼 파라미터 상승\n✦ use1\n <span style='color:#8B8FD8'>nooverlab limit1",
                     ja: "好調状態の場合、使用可\n✦ param12\n✦ 好調の300%分パラメータ上昇\n✦ use1\n <span style='color:#8B8FD8'>nooverlab limit1",
                 },
             }
@@ -2738,11 +2876,11 @@ export const produceList = [
         item: {
             name: "春のおとずれ",
             name_kr: "봄의 방문",
-            desc: "카드 코스트로 강화상태를 소비했을 때 호인상이 3이상인 경우\n✦ goodimpression2\n✦ motivation1\n✦ hpreduce1\n✦ inlesson4",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 호인상이 3이상인 경우\n✦ goodimpression2\n✦ motivation1\n✦ hpreduce1\n✦ inlesson4",
             desc_ja: "スキルカードコストで強化状態を消費した時、好印象が3以上の場合、\n✦ goodimpression2\n✦ motivation1\n✦ hpreduce1\n✦ inlesson4",
         },
         itemplus: {
-            desc: "카드 코스트로 강화상태를 소비했을 때 호인상이 3이상인 경우\n✦ goodimpression2\n✦ motivation1\n✦ inlesson4",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 호인상이 3이상인 경우\n✦ goodimpression2\n✦ motivation1\n✦ inlesson4",
             desc_ja: "スキルカードコストで強化状態を消費した時、好印象が3以上の場合、\n✦ goodimpression2\n✦ motivation1\n✦ inlesson4",
         },
         card: {
@@ -3248,11 +3386,11 @@ export const produceList = [
         item: {
             name: "夏の足音",
             name_kr: "여름의 발소리",
-            desc: "카드 코스트로 강화상태를 소비했을 때 집중이 13이상인 경우\n✦ concentration2\n✦ 집중 강화 5% (1턴)\n✦ genki1",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 집중이 13이상인 경우\n✦ concentration2\n✦ 집중 강화 5% (1턴)\n✦ genki1",
             desc_ja: "スキルカードコストで強化状態を消費した時、集中が13以上の場合、\n✦ concentration2\n✦ 集中強化5%（1ターン）\n✦ genki1",
         },
         itemplus: {
-            desc: "카드 코스트로 강화상태를 소비했을 때 집중이 13이상인 경우\n✦ concentration3\n✦ 집중 강화 5% (1턴)\n✦ genki1",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 집중이 13이상인 경우\n✦ concentration3\n✦ 집중 강화 5% (1턴)\n✦ genki1",
             desc_ja: "スキルカードコストで強化状態を消費した時、集中が13以上の場合、\n✦ concentration3\n✦ 集中強化5%（1ターン）\n✦ genki1",
         },
         card: {
@@ -3507,11 +3645,11 @@ export const produceList = [
         item: {
             name: "ひろがる未来へ",
             name_kr: "펼쳐지는 미래에",
-            desc: "카드 코스트로 강화상태를 소비했을 때 호조가 3턴 이상인 경우\n✦ concentration2\n✦ 다음 턴 draw1\n✦ 호조 소비 1",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 호조가 3턴 이상인 경우\n✦ concentration2\n✦ 다음 턴 draw1\n✦ 호조 소비 1",
             desc_ja: "スキルカードコストで強化状態を消費した時、好調が3ターン以上の場合、\n✦ concentration2\n✦ 次のターン、draw1\n✦ 好調消費1",
         },
         itemplus: {
-            desc: "카드 코스트로 강화상태를 소비했을 때 호조가 3턴 이상인 경우\n✦ concentration2\n✦ 다음 턴 draw2\n✦ 호조 소비 1",
+            desc: "카드 코스트로 강화 상태를 소비했을 때 호조가 3턴 이상인 경우\n✦ concentration2\n✦ 다음 턴 draw2\n✦ 호조 소비 1",
             desc_ja: "スキルカードコストで強化状態を消費した時、好調が3ターン以上の場合、\n✦ concentration2\n✦ 次のターン、draw2\n✦ 好調消費1",
         },
         card: {
@@ -3530,11 +3668,11 @@ export const produceList = [
         item: {
             name: "みちなるシグナル",
             name_kr: "미지의 시그널",
-            desc: "lessonstart\n✦ genki7\n✦ motivation4\n✦ 최대체력의 80%만큼 체력 소비 \n✦ 이후 카드 코스트로 강화상태를 소비할 경우 최대체력의 20%만큼 체력 회복・호인상 강화+10%\n✦ inlesson1",
+            desc: "lessonstart\n✦ genki7\n✦ motivation4\n✦ 최대체력의 80%만큼 체력 소비 \n✦ 이후 카드 코스트로 강화 상태를 소비할 경우 최대체력의 20%만큼 체력 회복・호인상 강화+10%\n✦ inlesson1",
             desc_ja: "lessonstart\n✦ genki7\n✦ motivation4\n✦ 最大体力の80%分体力消費 \n✦ 以降、スキルカードコストで強化状態を消費した時、最大体力の20%分体力回復・好印象強化+10%\n✦ inlesson1",
         },
         itemplus: {
-            desc: "lessonstart\n✦ genki7\n✦ motivation4\n✦ 최대체력의 80%만큼 체력 소비 \n✦ 이후 카드 코스트로 강화상태를 소비할 경우 최대체력의 20%만큼 체력 회복・호인상 강화+10%\n✦ inlesson1",
+            desc: "lessonstart\n✦ genki7\n✦ motivation4\n✦ 최대체력의 80%만큼 체력 소비 \n✦ 이후 카드 코스트로 강화 상태를 소비할 경우 최대체력의 20%만큼 체력 회복・호인상 강화+10%\n✦ inlesson1",
             desc_ja: "lessonstart\n✦ genki8\n✦ motivation5\n✦ 最大体力の80%分体力消費 \n✦ 以降、スキルカードコストで強化状態を消費した時、最大体力の20%分体力回復・好印象強化+10%\n✦ inlesson1",
         },
         card: {
@@ -3915,11 +4053,11 @@ export const produceList = [
         card: {
             name: "らしさ",
             name_kr: "나다움",
-            desc: "✦ param4\n✦ 호조상태일 경우 concentration3\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc: "✦ param4\n✦ 호조 상태일 경우 concentration3\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "✦ param4\n✦ 好調状態の場合、 concentration3\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
         cardplus: {
-            desc: "✦ param6\n✦ 호조상태일 경우 concentration4\n <span style='color:#8B8FD8'>nooverlab limit1",
+            desc: "✦ param6\n✦ 호조 상태일 경우 concentration4\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "✦ param6\n✦ 好調状態の場合、 concentration4\n <span style='color:#8B8FD8'>nooverlab limit1",
         }
     },
@@ -3996,11 +4134,11 @@ export const produceList = [
         item: {
             name: "咲季の完全食レシピ",
             name_kr: "사키의 완전식 레시피",
-            desc: "턴 개시 시 호조상태일 경우\n✦ genki9\n✦ inlesson1",
+            desc: "턴 개시 시 호조 상태일 경우\n✦ genki9\n✦ inlesson1",
             desc_ja: "ターン開始時、好調状態の場合、\n✦ genki9\n✦ inlesson1",
         },
         itemplus: {
-            desc: "턴 개시 시 호조상태일 경우\n✦ genki12\n✦ inlesson1",
+            desc: "턴 개시 시 호조 상태일 경우\n✦ genki12\n✦ inlesson1",
             desc_ja: "ターン開始時、好調状態の場合、\n✦ genki12\n✦ inlesson1",
         },
         card: {
