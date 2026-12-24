@@ -2701,7 +2701,7 @@ export const produceList = [
         },
         card: {
             name: "正確無比な看板づくり",
-            name_kr: "정확무비한 간판 만들기",
+            name_kr: "빈틈없이 정확한 간판 만들기",
             desc: "startingcard \n✦ goodcondition3\n✦ 저하 상태 무효 1회\n✦ use1\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "startingcard \n✦ goodcondition3\n✦ 低下状態無効1回\n✦ use1\n <span style='color:#8B8FD8'>nooverlab limit1",
         },
