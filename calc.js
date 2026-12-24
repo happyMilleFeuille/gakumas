@@ -23,8 +23,9 @@ import { initGlobalDistListener } from './calcEvents.js';
 import { toggleSupportCardPanel, closeSupportCardPanel, showStatDetailModal, syncSupportPanelUI, showRecommendModal, showOtherTuneModal, showConfirmResetModal } from './calcModals.js';
 import { initRecommendationFeature } from './calcRecommend.js';
 import { triggerImmediateCloudSave } from './firebase-sync.js';
+import { idolList } from './roadmap.js';
 
-const idolList = ['saki', 'temari', 'kotone', 'tsubame', 'mao', 'lilja', 'china', 'sumika', 'hiro', 'sena', 'misuzu', 'ume', 'rinami', 'kanae'];
+
 const t = (key, params = {}, fallback = '') => translate(key, params, fallback);
 const hifClassActionIds = ['class_hif', 'class_hif0', 'class_hif1'];
 const getOptionValue = (source, opt) => {
@@ -47,7 +48,7 @@ function migrateOldPresets() {
 
         const modes = ['hajime', 'nia', 'hif'];
         const plans = ['sense', 'logic', 'anomaly'];
-        const idols = ['saki', 'temari', 'kotone', 'tsubame', 'mao', 'lilja', 'china', 'sumika', 'hiro', 'sena', 'misuzu', 'ume', 'rinami', 'kanae'];
+        const idols = idolList;
 
         idols.forEach(idol => {
             modes.forEach(mode => {

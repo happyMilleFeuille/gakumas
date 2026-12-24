@@ -2,6 +2,7 @@
 import { state, idolColors } from './state.js';
 import { produceList } from './producedata.js';
 import globalTranslations from './i18n.js';
+import { idolList as CHARACTER_ORDER } from './roadmap.js';
 
 window.getGrayscaleDataUrl = function (imgEl) {
     try {
@@ -26,11 +27,6 @@ window.getGrayscaleDataUrl = function (imgEl) {
         return imgEl.src;
     }
 };
-
-const CHARACTER_ORDER = [
-    'saki', 'temari', 'kotone', 'tsubame', 'mao', 'lilja',
-    'china', 'sumika', 'hiro', 'sena', 'misuzu', 'ume', 'rinami', 'kanae'
-];
 
 const SUB_TYPE_LABELS = {
     ko: {
@@ -3411,10 +3407,17 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
         let overallHalfGroupsHtml = '';
         sortedHalfKeys.forEach(hKey => {
             const halfCharOwnedCounts = {};
+            const halfCharEarliestDate = {};
             halfMap[hKey].forEach(c => {
-                if (!isCardOwned(c.id)) return;
                 const cId = getCharacterId(c.id);
-                if (cId) halfCharOwnedCounts[cId] = (halfCharOwnedCounts[cId] || 0) + 1;
+                if (!cId) return;
+                if (isCardOwned(c.id)) {
+                    halfCharOwnedCounts[cId] = (halfCharOwnedCounts[cId] || 0) + 1;
+                }
+                const cDate = c.releasedAt || '1970-01-01';
+                if (!halfCharEarliestDate[cId] || cDate < halfCharEarliestDate[cId]) {
+                    halfCharEarliestDate[cId] = cDate;
+                }
             });
 
             const hCards = [...halfMap[hKey]].sort((a, b) => {
@@ -3422,6 +3425,10 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 const charB = getCharacterId(b.id);
                 const countDiff = (halfCharOwnedCounts[charB] || 0) - (halfCharOwnedCounts[charA] || 0);
                 if (countDiff !== 0) return countDiff;
+
+                const charDateA = halfCharEarliestDate[charA] || '1970-01-01';
+                const charDateB = halfCharEarliestDate[charB] || '1970-01-01';
+                if (charDateA !== charDateB) return charDateA.localeCompare(charDateB);
 
                 const idxA = CHARACTER_ORDER.indexOf(charA);
                 const idxB = CHARACTER_ORDER.indexOf(charB);
@@ -4167,15 +4174,22 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
     const sortPlanCardsBySubtype = (cards, plan) => {
         const specs = PLAN_SPECS[plan] || [];
         const groupCharOwnedCounts = {};
+        const groupCharEarliestDate = {};
         cards.forEach(c => {
-            if (!isCardOwned(c.id)) return;
             const anotherKey = c.another ? 1 : 0;
             const subKey = getNormalizedSubtype(c) || '';
             const cId = getCharacterId(c.id);
             if (!cId) return;
             const gKey = `${anotherKey}_${subKey}`;
-            if (!groupCharOwnedCounts[gKey]) groupCharOwnedCounts[gKey] = {};
-            groupCharOwnedCounts[gKey][cId] = (groupCharOwnedCounts[gKey][cId] || 0) + 1;
+            if (isCardOwned(c.id)) {
+                if (!groupCharOwnedCounts[gKey]) groupCharOwnedCounts[gKey] = {};
+                groupCharOwnedCounts[gKey][cId] = (groupCharOwnedCounts[gKey][cId] || 0) + 1;
+            }
+            if (!groupCharEarliestDate[gKey]) groupCharEarliestDate[gKey] = {};
+            const cDate = c.releasedAt || '1970-01-01';
+            if (!groupCharEarliestDate[gKey][cId] || cDate < groupCharEarliestDate[gKey][cId]) {
+                groupCharEarliestDate[gKey][cId] = cDate;
+            }
         });
 
         return [...cards].sort((a, b) => {
@@ -4197,6 +4211,11 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             const gCounts = groupCharOwnedCounts[gKey] || {};
             const countDiff = (gCounts[charB] || 0) - (gCounts[charA] || 0);
             if (countDiff !== 0) return countDiff;
+
+            const gDates = groupCharEarliestDate[gKey] || {};
+            const charDateA = gDates[charA] || '1970-01-01';
+            const charDateB = gDates[charB] || '1970-01-01';
+            if (charDateA !== charDateB) return charDateA.localeCompare(charDateB);
 
             const charIdxA = CHARACTER_ORDER.indexOf(charA);
             const charIdxB = CHARACTER_ORDER.indexOf(charB);
