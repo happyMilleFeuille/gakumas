@@ -3443,7 +3443,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 overallHalfWaffleState[hKey] = true;
             }
             const isHalfCollapsed = !!overallHalfWaffleState[hKey];
-            const chevronTransform = isHalfCollapsed ? 'transform: rotate(-90deg);' : 'transform: rotate(0deg);';
             const fillColor = mixWithWhite(halfBoxColor, 0.14);
             const boxBgStyle = rateHalf > 0
                 ? `background: linear-gradient(to top, ${fillColor} 0%, ${fillColor} ${rateHalf}%, #ffffff ${rateHalf}%, #ffffff 100%);`
@@ -3499,7 +3498,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 <div class="overall-half-waffle-box${denseClass}${isHalfCollapsed ? ' collapsed' : ''}" data-half-key="${hKey}" style="${boxBgStyle} ${boxBorderStyle}">
                     <div class="overall-half-waffle-header">
                         <span class="overall-half-waffle-title">${hKey}</span>
-                        <svg class="overall-half-waffle-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease; ${chevronTransform}"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </div>
                     <div class="overall-half-waffle-grid">
                         ${cellsHtml}
@@ -4142,10 +4140,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const nextCollapsed = !box.classList.contains('collapsed');
                     overallHalfWaffleState[hKey] = nextCollapsed;
                     box.classList.toggle('collapsed', nextCollapsed);
-                    const chevron = box.querySelector('.overall-half-waffle-chevron');
-                    if (chevron) {
-                        chevron.style.transform = nextCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
-                    }
                     overallCard.querySelectorAll(`.overall-half-detail-card[data-half-key="${hKey}"]`).forEach(cardEl => {
                         cardEl.style.display = nextCollapsed ? 'none' : '';
                     });
@@ -4887,15 +4881,11 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 if (!isPlanAll && !isSourceAll && !isCharAll && overallCaptureCard && overallCaptureContainer) {
                     overallCaptureCard.classList.add('show-detail');
                     overallCaptureCard.querySelectorAll('.overall-half-waffle-box').forEach(box => {
-                        const chevron = box.querySelector('.overall-half-waffle-chevron');
                         origOverallBoxesState.push({
                             box,
-                            chevron,
-                            collapsed: box.classList.contains('collapsed'),
-                            transform: chevron ? chevron.style.transform : ''
+                            collapsed: box.classList.contains('collapsed')
                         });
                         box.classList.add('collapsed');
-                        if (chevron) chevron.style.transform = 'rotate(-90deg)';
                     });
                     overallCaptureCard.querySelectorAll('.overall-half-detail-card').forEach(cardEl => {
                         origOverallCardsDisplay.push({ cardEl, display: cardEl.style.display });
@@ -5294,7 +5284,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     }
                     origOverallBoxesState.forEach(item => {
                         item.box.classList.toggle('collapsed', item.collapsed);
-                        if (item.chevron) item.chevron.style.transform = item.transform;
                     });
                     origOverallCardsDisplay.forEach(item => {
                         item.cardEl.style.display = item.display;
