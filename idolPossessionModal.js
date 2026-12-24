@@ -32,11 +32,6 @@ const CHARACTER_ORDER = [
     'china', 'sumika', 'hiro', 'sena', 'misuzu', 'ume', 'rinami', 'kanae'
 ];
 
-const HEATMAP_CHARACTER_ORDER = [
-    'saki', 'temari', 'kotone', 'mao', 'lilja', 'china',
-    'sumika', 'hiro', 'rinami', 'ume', 'sena', 'misuzu', 'tsubame', 'kanae'
-];
-
 const SUB_TYPE_LABELS = {
     ko: {
         goodcondition: '호조',
@@ -561,9 +556,14 @@ export function openIdolPossessionModal() {
     const mm = String(today.getMonth() + 1).padStart(2, '0');
     const dd = String(today.getDate()).padStart(2, '0');
     const formattedDate = `(${yyyy}. ${mm}. ${dd}.)`;
+    const todayStr = `${yyyy}-${mm}-${dd}`;
 
-    // Filter PSSRs (including another cards)
-    const pssrCards = produceList.filter(c => c.rarity === 'PSSR');
+    // Filter PSSRs (including another cards), excluding cards with a future release date
+    const pssrCards = produceList.filter(c => {
+        if (c.rarity !== 'PSSR') return false;
+        if (c.releasedAt && c.releasedAt > todayStr) return false;
+        return true;
+    });
 
     // Sort PSSRs by release date ascending (earliest first), placing another cards at the end
     pssrCards.sort((a, b) => {
@@ -817,7 +817,7 @@ export function openIdolPossessionModal() {
             .pssr-waffle-grid {
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
-                gap: 5px;
+                gap: 4px;
                 width: 100%;
                 max-width: 90px;
                 justify-items: center;
@@ -1141,6 +1141,9 @@ export function openIdolPossessionModal() {
                 .source-stacked-bar-segment {
                     font-size: 0.45rem !important;
                 }
+                body:not(.is-capturing) .source-stacked-bar-pct-pc-only {
+                    display: none !important;
+                }
                 .source-stat-circle-label {
                     font-size: 0.7rem !important;
                 }
@@ -1218,7 +1221,7 @@ export function openIdolPossessionModal() {
                     border-radius: 6px !important;
                 }
                 .char-stat-card {
-                    border-radius: 6px !important;
+                    border-radius: 3px !important;
                 }
                 body:not(.is-capturing) .idol-stats-xaxis-label img {
                     width: 11px !important;
@@ -1232,50 +1235,6 @@ export function openIdolPossessionModal() {
                     font-size: 0.58rem !important;
                     padding: 1px 6px !important;
                 }
-                body:not(.is-capturing) .possession-heatmap-row-labels {
-                    padding-top: 0 !important;
-                    width: 50px !important;
-                    gap: 0 !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-row-header-spacer {
-                    height: 18px !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-row-label {
-                    height: 22px !important;
-                    border-left-width: 2px !important;
-                    justify-content: flex-start !important;
-                    padding-left: 6px !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-row-label img {
-                    width: 18px !important;
-                    height: 18px !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-row-sum-val {
-                    font-size: 0.58rem !important;
-                    margin-left: 3px !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-col-header {
-                    height: 18px !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-header-txt {
-                    font-size: 0.52rem !important;
-                }
-                body:not(.is-capturing) .heatmap-col-count-lbl {
-                    font-size: 0.44rem !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-col-header img {
-                    width: 14px !important;
-                    height: 14px !important;
-                }
-
-                body:not(.is-capturing) .possession-heatmap-cell {
-                    height: 22px !important;
-                    font-size: 0.38rem !important;
-                }
-                body:not(.is-capturing) .possession-heatmap-cell div {
-                    transform: scale(0.85);
-                }
-
                 .char-stat-details {
                     padding: 8px 4px !important;
                 }
@@ -1474,7 +1433,7 @@ export function openIdolPossessionModal() {
                     font-size: 0.58rem !important;
                 }
                 .pssr-waffle-grid {
-                    gap: 2.5px !important;
+                    gap: 1.5px !important;
                     max-width: 50px !important;
                 }
                 .pssr-waffle-cell {
@@ -1560,6 +1519,12 @@ export function openIdolPossessionModal() {
                     border-radius: 2px 2px 0 2px !important;
                     padding: 1.5px !important;
                 }
+                .pssr-char-card-year {
+                    left: 2.5px !important;
+                    right: auto !important;
+                    bottom: 2px !important;
+                    font-size: 6px !important;
+                }
                 .plan-subgroup-col-left {
                     padding: 2px 4px !important;
                     gap: 3px !important;
@@ -1629,7 +1594,7 @@ export function openIdolPossessionModal() {
                     font-size: 0.92rem !important;
                 }
                 body.is-capturing .pssr-waffle-grid {
-                    gap: 5px !important;
+                    gap: 4px !important;
                     max-width: 90px !important;
                 }
                 body.is-capturing .pssr-waffle-cell {
@@ -1700,6 +1665,12 @@ export function openIdolPossessionModal() {
                     height: 26px !important;
                     border-radius: 4px !important;
                     padding: 3px !important;
+                }
+                body.is-capturing .pssr-char-card-year {
+                    left: 4px !important;
+                    right: auto !important;
+                    bottom: 3px !important;
+                    font-size: 9px !important;
                 }
                 body.is-capturing .pssr-stat-icons-container,
                 body.is-capturing .pssr-char-icons-container {
@@ -1955,8 +1926,26 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
     };
 
     const _primastellaCache = {};
+    let _primastellaCanvasBlocked = false;
     const _primastellaImg = new Image();
-    _primastellaImg.crossOrigin = 'anonymous';
+    _primastellaImg.onload = () => {
+        if (!modal) return;
+        modal.querySelectorAll('img[data-primastella-tint]').forEach(img => {
+            const tintColor = img.getAttribute('data-primastella-tint');
+            if (!tintColor) return;
+            const tinted = getTintedPrimastella(tintColor);
+            if (tinted && tinted.startsWith('data:')) {
+                img.src = tinted;
+            } else if (_primastellaCanvasBlocked) {
+                const size = img.style.width || '15px';
+                const fallbackUrl = getAbsoluteUrl('icons/primastella.webp');
+                const span = document.createElement('span');
+                span.setAttribute('data-primastella-tint', tintColor);
+                span.style.cssText = `display: inline-block; width: ${size}; height: ${size}; vertical-align: middle; background-color: ${tintColor}; -webkit-mask: url('${fallbackUrl}') center / contain no-repeat; mask: url('${fallbackUrl}') center / contain no-repeat;`;
+                img.replaceWith(span);
+            }
+        });
+    };
     _primastellaImg.src = getAbsoluteUrl('icons/primastella.webp');
     const getTintedPrimastella = (color) => {
         if (_primastellaCache[color]) return _primastellaCache[color];
@@ -1974,8 +1963,17 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             _primastellaCache[color] = dataUrl;
             return dataUrl;
         } catch (e) {
+            _primastellaCanvasBlocked = true;
             return getAbsoluteUrl('icons/primastella.webp');
         }
+    };
+    const renderTintedPrimastellaHtml = (color, sizePx = 15) => {
+        const src = getTintedPrimastella(color);
+        if (_primastellaCanvasBlocked && !src.startsWith('data:')) {
+            const fallbackUrl = getAbsoluteUrl('icons/primastella.webp');
+            return `<span data-primastella-tint="${color}" style="display: inline-block; width: ${sizePx}px; height: ${sizePx}px; vertical-align: middle; background-color: ${color}; -webkit-mask: url('${fallbackUrl}') center / contain no-repeat; mask: url('${fallbackUrl}') center / contain no-repeat;"></span>`;
+        }
+        return `<img src="${src}" data-primastella-tint="${color}" style="width: ${sizePx}px; height: ${sizePx}px; vertical-align: middle;">`;
     };
 
     // Track collapsed state per waffle group across re-renders (undefined = use default)
@@ -1985,6 +1983,46 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
         let os = getOsusume(card, pssrCards);
         if (os === 'preservation') os = 'fullpower';
         return os || '';
+    };
+
+    const getDominantOwnedColor = (cards, fallbackColor, ownedOverride, tieBreakContext = null) => {
+        const counts = {};
+        let maxCount = 0;
+        cards.forEach(card => {
+            const owned = (ownedOverride === true || ownedOverride === false) ? ownedOverride : isCardOwned(card.id);
+            if (!owned) return;
+            const cId = getCharacterId(card.id);
+            if (!cId) return;
+            counts[cId] = (counts[cId] || 0) + 1;
+            if (counts[cId] > maxCount) {
+                maxCount = counts[cId];
+            }
+        });
+        if (maxCount === 0) return fallbackColor;
+        const tiedChars = Object.keys(counts).filter(cId => counts[cId] === maxCount);
+        if (tiedChars.length === 1) {
+            return idolColors[tiedChars[0]] || fallbackColor;
+        }
+        if (tieBreakContext) {
+            const { firstPlaceChar, favoriteIdol, statsByChar } = tieBreakContext;
+            if (firstPlaceChar && tiedChars.includes(firstPlaceChar)) {
+                return idolColors[firstPlaceChar] || fallbackColor;
+            }
+            if (favoriteIdol && tiedChars.includes(favoriteIdol)) {
+                return idolColors[favoriteIdol] || fallbackColor;
+            }
+            tiedChars.sort((a, b) => {
+                const sA = statsByChar?.[a] || { owned: 0, total: 0 };
+                const sB = statsByChar?.[b] || { owned: 0, total: 0 };
+                if (sB.owned !== sA.owned) return sB.owned - sA.owned;
+                const rA = sA.total > 0 ? sA.owned / sA.total : 0;
+                const rB = sB.total > 0 ? sB.owned / sB.total : 0;
+                if (rB !== rA) return rB - rA;
+                return CHARACTER_ORDER.indexOf(a) - CHARACTER_ORDER.indexOf(b);
+            });
+            return idolColors[tiedChars[0]] || fallbackColor;
+        }
+        return fallbackColor;
     };
 
     const buildPssrIconsHtml = (cardsList, isOwnedList, { useSeriesBadgeForNormal = false, useWaffleChartForNormalSeries = false, useSubCategoryBadgeForFes = false, useWaffleChartForFesSubCategory = false, usePeriodBadgeForLimitedAndDist = false, useWaffleChartForLimitedPeriod = false, useSeriesBadgeForAnother = false, useWaffleChartForAnotherSeries = false, useWaffleChartForUnitName = false, useOsusumeBadgeForPlan = false, useWaffleChartForPlanSubtype = false, sourceColor = '#93c5fd' } = {}) => {
@@ -2067,7 +2105,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const borderFes = rateFes === 100 ? `border-color: ${sourceColor};` : '';
 
                     const fesGroupKey = `fes-${fesOrder}`;
-                    const isCollapsedFes = waffleGroupState[fesGroupKey] !== undefined ? waffleGroupState[fesGroupKey] : false;
+                    const isCollapsedFes = waffleGroupState[fesGroupKey] !== undefined ? waffleGroupState[fesGroupKey] : true;
                     const rateDisplayFes = rateFes === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${rateFes}%</span>`;
                     html += `
                         <div class="pssr-stat-waffle-wrap${isCollapsedFes ? ' collapsed' : ''}" data-waffle-group="${fesGroupKey}" style="${fillBgFes} ${borderFes}" title="${fesTitle} (${ownedFes}/${totalFes})">
@@ -2108,7 +2146,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const borderPeriod = ratePeriod === 100 ? `border-color: ${sourceColor};` : '';
 
                     const periodGroupKey = `period-${c.source}-${periodKey}`;
-                    const isCollapsedPeriod = waffleGroupState[periodGroupKey] !== undefined ? waffleGroupState[periodGroupKey] : false;
+                    const isCollapsedPeriod = waffleGroupState[periodGroupKey] !== undefined ? waffleGroupState[periodGroupKey] : true;
                     const rateDisplayPeriod = ratePeriod === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${ratePeriod}%</span>`;
                     html += `
                         <div class="pssr-stat-waffle-wrap${isCollapsedPeriod ? ' collapsed' : ''}" data-waffle-group="${periodGroupKey}" style="${fillBgPeriod} ${borderPeriod}" title="${periodTitle} (${ownedPeriod}/${totalPeriod})">
@@ -2149,7 +2187,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const borderUnit = rateUnit === 100 ? `border-color: ${sourceColor};` : '';
 
                     const unitGroupKey = `unit-${unitKey}`;
-                    const isCollapsedUnit = waffleGroupState[unitGroupKey] !== undefined ? waffleGroupState[unitGroupKey] : false;
+                    const isCollapsedUnit = waffleGroupState[unitGroupKey] !== undefined ? waffleGroupState[unitGroupKey] : true;
                     const rateDisplayUnit = rateUnit === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${rateUnit}%</span>`;
                     html += `
                         <div class="pssr-stat-waffle-wrap${isCollapsedUnit ? ' collapsed' : ''}" data-waffle-group="${unitGroupKey}" style="${fillBgUnit} ${borderUnit}" title="${unitTitle} (${ownedUnit}/${totalUnit})">
@@ -2190,7 +2228,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const borderSeries = rateSeries === 100 ? `border-color: ${sourceColor};` : '';
 
                     const seriesGroupKey = `normal-${groupKey}`;
-                    const isCollapsedSeries = waffleGroupState[seriesGroupKey] !== undefined ? waffleGroupState[seriesGroupKey] : false;
+                    const isCollapsedSeries = waffleGroupState[seriesGroupKey] !== undefined ? waffleGroupState[seriesGroupKey] : true;
                     const rateDisplaySeries = rateSeries === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${rateSeries}%</span>`;
                     html += `
                         <div class="pssr-stat-waffle-wrap${isCollapsedSeries ? ' collapsed' : ''}" data-waffle-group="${seriesGroupKey}" style="${fillBgSeries} ${borderSeries}" title="${seriesTitle} (${ownedSeries}/${totalSeries})">
@@ -2238,7 +2276,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const borderSub = rateSub === 100 ? `border-color: ${sourceColor};` : '';
 
                     const subGroupKey = `subtype-${planSubGroupKey}`;
-                    const isCollapsedSub = waffleGroupState[subGroupKey] !== undefined ? waffleGroupState[subGroupKey] : false;
+                    const isCollapsedSub = waffleGroupState[subGroupKey] !== undefined ? waffleGroupState[subGroupKey] : true;
                     const densityClass = totalSub > 81 ? ' ultra-dense-waffle' : (totalSub > 49 ? ' dense-waffle' : '');
                     const rateDisplaySub = rateSub === 100 ? `<img src="${getTintedPrimastella(sourceColor)}" style="width: 16px; height: 16px; vertical-align: middle;">` : `<span style="color: ${sourceColor};">${rateSub}%</span>`;
                     html += `
@@ -2325,9 +2363,12 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 if (groupKey) waffleGroup = `normal-${groupKey}`;
             }
             const waffleGroupAttr = waffleGroup ? ` data-waffle-group="${waffleGroup}"` : '';
-            const isGroupCollapsed = waffleGroup && (waffleGroupState[waffleGroup] !== undefined ? waffleGroupState[waffleGroup] : waffleGroup.startsWith('another-'));
+            const isGroupCollapsed = waffleGroup && (waffleGroupState[waffleGroup] !== undefined ? waffleGroupState[waffleGroup] : true);
             if (!isGroupCollapsed) hasVisibleCard = true;
             const hideStyle = isGroupCollapsed ? ' display: none;' : '';
+
+            const releaseYear = String(c.releasedAt || '').split('-')[0];
+            const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
 
             html += `
                 <div class="pssr-stat-icon-wrap"${waffleGroupAttr} style="${containerStyle}${hideStyle}" title="${cardName}">
@@ -2335,6 +2376,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="${imgStyle}">
                     </div>
                     <span class="pssr-char-badge" style="background-color: ${charColor};">${badgeText}</span>
+                    ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
                     <img class="pssr-plan-badge" src="${planBadgeIcon}">
                 </div>
             `;
@@ -2400,9 +2442,8 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
     let includeAnother = loadIncludeAnother();
     let includeDist = loadIncludeDist();
-    let showHeatmapNumbers = false;
     let showOverallDetail = false;
-    let heatmapViewMode = 'source'; // 'source' or 'subtype'
+    const overallHalfWaffleState = {};
     let charStatsViewMode = 'plan'; // 'plan' (osusume/subtype) or 'source' (standard category)
     let expandedCharIds = new Set();
     const isCardOwned = (cardId) => !!ownedMap[cardId];
@@ -2916,15 +2957,20 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             return lbl;
         };
 
+        const renderSourceBarPct = (pct) => {
+            if (pct >= 5) return `${pct.toFixed(1)}%`;
+            if (pct >= 3) return `<span class="source-stacked-bar-pct-pc-only">${pct.toFixed(1)}%</span>`;
+            return '';
+        };
         let sourceStackedBarHtml = `
             <div style="grid-column: span 2; width: 96%; height: 25px; background: #cbd5e1; overflow: hidden; display: flex; box-shadow: inset 0 1px 2px rgba(0,0,0,0.06); border-radius: 0; margin: 0 auto 2px auto; box-sizing: border-box;">
-                ${pctNormal > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctNormal}%; height: 100%; background-color: #93c5fd; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('normal')}: ${segments.normal} (${pctNormal.toFixed(1)}%)">${pctNormal >= 5 ? `${Math.round(pctNormal)}%` : ''}</div>` : ''}
-                ${pctLimited > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimited}%; height: 100%; background-color: #c084fc; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited')}: ${segments.limited} (${pctLimited.toFixed(1)}%)">${pctLimited >= 5 ? `${Math.round(pctLimited)}%` : ''}</div>` : ''}
-                ${pctLimitedF > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimitedF}%; height: 100%; background-color: #f87171; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited_f')}: ${segments.limited_f} (${pctLimitedF.toFixed(1)}%)">${pctLimitedF >= 5 ? `${Math.round(pctLimitedF)}%` : ''}</div>` : ''}
-                ${pctLimitedU > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimitedU}%; height: 100%; background-color: #fcd34d; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited_u')}: ${segments.limited_u} (${pctLimitedU.toFixed(1)}%)">${pctLimitedU >= 5 ? `${Math.round(pctLimitedU)}%` : ''}</div>` : ''}
-                ${includeDist && pctDist > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctDist}%; height: 100%; background-color: #8FDDBA; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('dist')}: ${segments.dist} (${pctDist.toFixed(1)}%)">${pctDist >= 5 ? `${Math.round(pctDist)}%` : ''}</div>` : ''}
-                ${includeAnother && pctAnother > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctAnother}%; height: 100%; background-color: #fda4af; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('another')}: ${segments.another} (${pctAnother.toFixed(1)}%)">${pctAnother >= 5 ? `${Math.round(pctAnother)}%` : ''}</div>` : ''}
-                ${pctUnowned > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctUnowned}%; height: 100%; background-color: #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('unowned')}: ${segments.unowned} (${pctUnowned.toFixed(1)}%)">${pctUnowned >= 5 ? `${Math.round(pctUnowned)}%` : ''}</div>` : ''}
+                ${pctNormal > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctNormal}%; height: 100%; background-color: #93c5fd; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('normal')}: ${segments.normal} (${pctNormal.toFixed(1)}%)">${renderSourceBarPct(pctNormal)}</div>` : ''}
+                ${pctLimited > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimited}%; height: 100%; background-color: #c084fc; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited')}: ${segments.limited} (${pctLimited.toFixed(1)}%)">${renderSourceBarPct(pctLimited)}</div>` : ''}
+                ${pctLimitedF > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimitedF}%; height: 100%; background-color: #f87171; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited_f')}: ${segments.limited_f} (${pctLimitedF.toFixed(1)}%)">${renderSourceBarPct(pctLimitedF)}</div>` : ''}
+                ${pctLimitedU > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctLimitedU}%; height: 100%; background-color: #fcd34d; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('limited_u')}: ${segments.limited_u} (${pctLimitedU.toFixed(1)}%)">${renderSourceBarPct(pctLimitedU)}</div>` : ''}
+                ${includeDist && pctDist > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctDist}%; height: 100%; background-color: #8FDDBA; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('dist')}: ${segments.dist} (${pctDist.toFixed(1)}%)">${renderSourceBarPct(pctDist)}</div>` : ''}
+                ${includeAnother && pctAnother > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctAnother}%; height: 100%; background-color: #fda4af; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('another')}: ${segments.another} (${pctAnother.toFixed(1)}%)">${renderSourceBarPct(pctAnother)}</div>` : ''}
+                ${pctUnowned > 0 ? `<div class="source-stacked-bar-segment" style="width: ${pctUnowned}%; height: 100%; background-color: #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0.5px 0.5px 1.5px rgba(0,0,0,0.35);" title="${getSegmentLabel('unowned')}: ${segments.unowned} (${pctUnowned.toFixed(1)}%)">${renderSourceBarPct(pctUnowned)}</div>` : ''}
             </div>
         `;
 
@@ -3111,6 +3157,8 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     const containerStyle = isOwned
                         ? `border: 1.5px solid ${charColor};`
                         : `border: 1px solid #ccc;`;
+                    const releaseYear = String(c.releasedAt || '').split('-')[0];
+                    const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
 
                     const imgStyle = isOwned
                         ? `display: block; opacity: 1;`
@@ -3126,6 +3174,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                             </div>
 
                             <span class="pssr-char-badge" style="background-color: ${charColor};">${getBadgeText(c, lang)}</span>
+                            ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
                             <img class="pssr-plan-badge" src="icons/${c.plan || 'sense'}.webp">
                         </div>
                     `;
@@ -3249,7 +3298,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             const chevronRotateStyle = isExpanded ? 'transform: rotate(180deg);' : '';
 
             charListHtml += `
-                <div class="char-stat-card ${isExpanded ? 'expanded' : ''}" data-char-id="${charId}" data-rank="${rankIndex + 1}" style="display: flex; flex-direction: column; background: ${rankBg}; border: 1px solid ${rankBorder}; border-radius: 12px; overflow: hidden; box-sizing: border-box; transition: none !important; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
+                <div class="char-stat-card ${isExpanded ? 'expanded' : ''}" data-char-id="${charId}" data-rank="${rankIndex + 1}" style="display: flex; flex-direction: column; background: ${rankBg}; border: 1px solid ${rankBorder}; border-radius: 6px; overflow: hidden; box-sizing: border-box; transition: none !important; box-shadow: 0 1px 3px rgba(0,0,0,0.02);">
                     <div class="char-stat-main" style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: pointer; user-select: none;">
                         ${rankBadgeHtml}
                         <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0;">
@@ -3330,254 +3379,145 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             cardBorder = '1px solid rgba(255, 204, 0, 0.25)';
         }
 
-        // 2D Heatmap Grid calculation
-        const viewList = [];
-        if (heatmapViewMode === 'source') {
-            viewList.push('normal', 'limited', 'limited_f', 'limited_u');
-            if (includeDist) viewList.push('dist');
-            if (includeAnother) viewList.push('another');
-        } else {
-            viewList.push('goodcondition', 'concentration', 'goodimpression', 'motivation', 'enthusiasm', 'fullpower');
-        }
+        // Year-based character waffle boxes (separate Another cards into 'YY 어나더)
+        const anotherYearLabel = lang === 'ja' ? 'アナザー' : (lang === 'en' ? 'Another' : '어나더');
+        const getCardHalfKey = (card) => {
+            const releasedAt = card?.releasedAt;
+            if (!releasedAt) return '기타';
+            const parts = String(releasedAt).split('-');
+            if (parts.length < 1 || !parts[0]) return '기타';
+            const yearShort = parts[0].slice(-2);
+            return card?.another ? `'${yearShort} ${anotherYearLabel}` : `'${yearShort}`;
+        };
 
-        const heatmapData = {};
-        HEATMAP_CHARACTER_ORDER.forEach(charId => {
-            heatmapData[charId] = {};
-            viewList.forEach(key => {
-                heatmapData[charId][key] = { total: 0, owned: 0 };
-            });
-        });
-
+        const halfMap = {};
         activeCards.forEach(c => {
-            const charId = getCharacterId(c.id);
-            if (heatmapData[charId] === undefined) return;
-
-            let key = '';
-            if (heatmapViewMode === 'source') {
-                key = c.another ? 'another' : (c.source || 'normal');
-            } else {
-                key = getOsusume(c, pssrCards);
-                if (key === 'preservation') key = 'fullpower';
-            }
-
-            if (heatmapData[charId][key] !== undefined) {
-                heatmapData[charId][key].total++;
-                if (isCardOwned(c.id)) {
-                    heatmapData[charId][key].owned++;
-                }
-            }
+            const hKey = getCardHalfKey(c);
+            if (!halfMap[hKey]) halfMap[hKey] = [];
+            halfMap[hKey].push(c);
         });
 
-        const getSourceShortLabel = (src, lang) => {
-            const map = {
-                ko: {
-                    normal: '통상',
-                    limited: '한정',
-                    limited_f: '페스',
-                    limited_u: '유닛',
-                    dist: '배포',
-                    another: '어나더'
-                },
-                ja: {
-                    normal: '恒常',
-                    limited: '限定',
-                    limited_f: 'フェス',
-                    limited_u: 'ユニット',
-                    dist: '配布',
-                    another: 'アナザー'
-                },
-                en: {
-                    normal: 'Std',
-                    limited: 'Lmtd',
-                    limited_f: 'Fes',
-                    limited_u: 'Unit',
-                    dist: 'Free',
-                    another: 'Anthr'
-                }
+        const sortedHalfKeys = Object.keys(halfMap).sort((a, b) => {
+            const getSortVal = (key) => {
+                if (key === '기타') return 9999;
+                const isAnotherKey = key.includes(anotherYearLabel);
+                const clean = key.replace("'", '').trim();
+                const yearNum = parseInt(clean, 10) || 0;
+                return (isAnotherKey ? 1000 : 0) + yearNum;
             };
-            return map[lang]?.[src] || map.ko[src] || src;
-        };
-
-        const getColLabel = (key, lang) => {
-            if (heatmapViewMode === 'source') {
-                return getSourceShortLabel(key, lang);
-            } else {
-                return SUB_TYPE_LABELS[lang]?.[key] || SUB_TYPE_LABELS.ko[key] || key;
-            }
-        };
-
-        let rowLabelsHtml = '';
-        HEATMAP_CHARACTER_ORDER.forEach(charId => {
-            const charColor = idolColors[charId] || '#cbd5e1';
-
-            let rowOwnedSum = 0;
-            viewList.forEach(key => {
-                const stat = heatmapData[charId][key];
-                if (stat && stat.owned > 0) {
-                    rowOwnedSum += stat.owned;
-                }
-            });
-
-            let sumLabelHtml = '';
-            if (rowOwnedSum > 0) {
-                sumLabelHtml = `<span class="possession-heatmap-row-sum-val" style="font-size: 0.72rem; font-weight: 800; color: #475569; margin-left: 5px;">${rowOwnedSum}</span>`;
-            }
-
-            rowLabelsHtml += `
-                <div class="possession-heatmap-row-label" style="height: 38px; display: flex; align-items: center; background: #ffffff; border-radius: 4px 0 0 4px; box-sizing: border-box; user-select: none; border-left: 3px solid ${charColor}; border-bottom: 1px solid #f1f5f9;">
-                    <img src="icons/idolicons/${charId}_c.png" onerror="this.src='icons/idol.png';" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
-                    ${sumLabelHtml}
-                </div>
-            `;
+            return getSortVal(a) - getSortVal(b);
         });
 
-        const catColors = {
-            normal: '#93c5fd',   // Pastel Blue
-            limited: '#c084fc',  // Pastel Purple
-            limited_f: '#f87171', // Soft Red
-            limited_u: '#fcd34d', // Pastel Yellow
-            dist: '#8FDDBA',      // Pastel Mint
-            another: '#fda4af'    // Pastel Pink/Rose
-        };
+        let overallHalfGroupsHtml = '';
+        sortedHalfKeys.forEach(hKey => {
+            const hCards = [...halfMap[hKey]].sort((a, b) => {
+                const ownedA = isCardOwned(a.id) ? 0 : 1;
+                const ownedB = isCardOwned(b.id) ? 0 : 1;
+                if (ownedA !== ownedB) return ownedA - ownedB;
 
-        const subtypeColors = {
-            goodcondition: '#ff4d8d',   // Sense pink
-            concentration: '#ff4d8d',   // Sense pink
-            goodimpression: '#46a4f3',  // Logic blue
-            motivation: '#46a4f3',      // Logic blue
-            enthusiasm: '#ffb300',      // Anomaly yellow
-            fullpower: '#ffb300'        // Anomaly yellow
-        };
+                const charA = getCharacterId(a.id);
+                const charB = getCharacterId(b.id);
+                const idxA = CHARACTER_ORDER.indexOf(charA);
+                const idxB = CHARACTER_ORDER.indexOf(charB);
+                if (idxA !== idxB) return idxA - idxB;
 
-        let columnsHtml = '';
-        viewList.forEach(key => {
-            const srcLabel = getColLabel(key, lang);
+                const dateA = a.releasedAt || '1970-01-01';
+                const dateB = b.releasedAt || '1970-01-01';
+                if (dateA !== dateB) return dateA.localeCompare(dateB);
 
-            // Calculate max owned and total counts in this specific column
-            let maxOwnedVal = 0;
-            let maxTotalVal = 0;
-            HEATMAP_CHARACTER_ORDER.forEach(charId => {
-                const stat = heatmapData[charId][key];
-                if (stat) {
-                    if (stat.owned > maxOwnedVal) {
-                        maxOwnedVal = stat.owned;
-                    }
-                    if (stat.total > maxTotalVal) {
-                        maxTotalVal = stat.total;
-                    }
-                }
+                return a.id.localeCompare(b.id);
             });
 
-            const maxTotal = maxTotalVal > 0 ? maxTotalVal : 1;
+            const totalHalf = hCards.length;
+            const ownedHalf = hCards.filter(c => isCardOwned(c.id)).length;
+            const rateHalf = totalHalf > 0 ? Math.round((ownedHalf / totalHalf) * 100) : 0;
 
-            // Determine dynamic column color based on the dominant idol in this category (resolving ties)
-            let columnColor = firstPlaceCharColor;
-            if (maxOwnedVal > 0) {
-                const tiedChars = HEATMAP_CHARACTER_ORDER.filter(charId => {
-                    const stat = heatmapData[charId][key];
-                    return stat && stat.owned === maxOwnedVal;
-                });
+            // Box color priority: 1) most-owned character in this half-year (tie-broken within tiedChars), 2) firstPlaceCharColor (when 0 owned)
+            const halfBoxColor = getDominantOwnedColor(hCards, firstPlaceCharColor, undefined, {
+                firstPlaceChar,
+                favoriteIdol: state.favoriteIdol,
+                statsByChar
+            });
 
-                let chosenIdol = null;
-                if (firstPlaceChar && tiedChars.includes(firstPlaceChar)) {
-                    chosenIdol = firstPlaceChar;
-                } else if (state.favoriteIdol && tiedChars.includes(state.favoriteIdol)) {
-                    chosenIdol = state.favoriteIdol;
-                } else {
-                    chosenIdol = tiedChars[0];
-                }
-                columnColor = idolColors[chosenIdol] || firstPlaceCharColor;
+            if (overallHalfWaffleState[hKey] === undefined) {
+                overallHalfWaffleState[hKey] = true;
             }
+            const isHalfCollapsed = !!overallHalfWaffleState[hKey];
+            const chevronTransform = isHalfCollapsed ? 'transform: rotate(-90deg);' : 'transform: rotate(0deg);';
+            const fillColor = mixWithWhite(halfBoxColor, 0.14);
+            const boxBgStyle = rateHalf > 0
+                ? `background: linear-gradient(to top, ${fillColor} 0%, ${fillColor} ${rateHalf}%, #ffffff ${rateHalf}%, #ffffff 100%);`
+                : 'background: #ffffff;';
+            const boxBorderStyle = rateHalf === 100
+                ? `border: 1.5px solid ${halfBoxColor};`
+                : 'border: 1.5px solid #cbd5e1;';
+            const rateDisplayHalf = rateHalf === 100
+                ? renderTintedPrimastellaHtml(halfBoxColor, 15)
+                : `<span style="color: ${halfBoxColor};">${rateHalf}%</span>`;
 
             let cellsHtml = '';
-            HEATMAP_CHARACTER_ORDER.forEach(charId => {
-                const stat = heatmapData[charId][key];
-                const total = stat.total;
-                const owned = stat.owned;
+            let cardsHtml = '';
+            hCards.forEach(c => {
+                const owned = isCardOwned(c.id);
+                const charId = getCharacterId(c.id);
+                const charColor = idolColors[charId] || '#ff4d8d';
+                const cardName = getLocalizedCardName(c, lang);
+                const cellBg = owned ? charColor : '#cbd5e1';
+                const cellTitle = `${cardName}`;
+                cellsHtml += `<div class="overall-half-waffle-cell${owned ? ' owned' : ' unowned'}" style="background-color: ${cellBg};" title="${cellTitle}"></div>`;
 
-                let bgStyle = '';
-                let cellText = '';
+                const suffix = c.another ? '1.webp' : '2.webp';
+                const badgeText = getBadgeText(c, lang);
+                let os = getOsusume(c, pssrCards);
+                if (os === 'preservation') os = 'fullpower';
+                const planBadgeIcon = `icons/${os || c.plan || 'sense'}.webp`;
+                const containerStyle = owned
+                    ? `border: 1.5px solid ${charColor};`
+                    : `border: 1px solid #ccc;`;
+                const imgStyle = owned
+                    ? `display: block; opacity: 1;`
+                    : `display: block; filter: grayscale(95%) brightness(0.9); -webkit-filter: grayscale(95%) brightness(0.9); opacity: 0.7;`;
+                const cardHideStyle = isHalfCollapsed ? ' display: none;' : '';
 
-                if (total === 0 || owned === 0) {
-                    bgStyle = 'background: #ffffff;';
-                } else {
-                    const rate = (owned / total) * 100;
-                    const alpha = 0.15 + (owned / maxTotal) * 0.85;
+                const releaseYear = String(c.releasedAt || '').split('-')[0];
+                const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
 
-                    let textColor = '#0f172a';
-                    if (columnColor && columnColor.startsWith('#')) {
-                        const r = parseInt(columnColor.slice(1, 3), 16);
-                        const g = parseInt(columnColor.slice(3, 5), 16);
-                        const b = parseInt(columnColor.slice(5, 7), 16);
-                        const effR = r * alpha + 255 * (1 - alpha);
-                        const effG = g * alpha + 255 * (1 - alpha);
-                        const effB = b * alpha + 255 * (1 - alpha);
-                        const effLuminance = (0.299 * effR + 0.587 * effG + 0.114 * effB) / 255;
-                        if (effLuminance < 0.6) {
-                            textColor = '#ffffff';
-                        }
-                    }
-
-                    bgStyle = `background: linear-gradient(${hexToRgba(columnColor, alpha)}, ${hexToRgba(columnColor, alpha)}), #ffffff; color: ${textColor};`;
-                    cellText = `<span class="heatmap-cell-number">${owned}</span>`;
-                }
-
-                cellsHtml += `
-                    <div class="possession-heatmap-cell" style="height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 0 !important; box-sizing: border-box; border-bottom: 1px solid rgba(0,0,0,0.03); ${bgStyle}">
-                        ${cellText}
+                cardsHtml += `
+                    <div class="pssr-stat-icon-wrap overall-half-detail-card" data-half-key="${hKey}" style="${containerStyle}${cardHideStyle}" title="${cardName}">
+                        <div class="pssr-stat-icon-box">
+                            <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="${imgStyle}">
+                        </div>
+                        <span class="pssr-char-badge" style="background-color: ${charColor};">${badgeText}</span>
+                        ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
+                        <img class="pssr-plan-badge" src="${planBadgeIcon}">
                     </div>
                 `;
             });
 
-            const borderTopColor = heatmapViewMode === 'source'
-                ? (catColors[key] || '#cbd5e1')
-                : (subtypeColors[key] || '#cbd5e1');
-
-            let headerImgHtml = '';
-            if (heatmapViewMode === 'subtype') {
-                headerImgHtml = `<img src="icons/${key}.webp" style="width: 22px; height: 22px; margin-bottom: 0; object-fit: contain;">`;
-            }
-
-            // Calculate column total and owned sum
-            let columnOwnedSum = 0;
-            let columnTotalSum = 0;
-            HEATMAP_CHARACTER_ORDER.forEach(charId => {
-                const stat = heatmapData[charId][key];
-                if (stat) {
-                    columnOwnedSum += stat.owned;
-                    columnTotalSum += stat.total;
-                }
-            });
-
-            const countLabelHtml = `<span class="heatmap-col-count-lbl" style="font-size: 0.58rem; font-weight: bold; color: #64748b; display: inline-block;">(${columnOwnedSum})</span>`;
-
-            columnsHtml += `
-                <div class="possession-heatmap-col" style="flex: 1; display: flex; flex-direction: column; gap: 0; border-radius: 0; box-sizing: border-box;">
-                    <!-- 열 헤더 (상단) -->
-                    <div class="possession-heatmap-col-header" style="height: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; box-sizing: border-box; user-select: none; border-radius: 4px 4px 0 0; background: #ffffff; border-top: 3px solid ${borderTopColor}; border-bottom: 1px solid #f1f5f9; border-right: 1px solid #f1f5f9;">
-                        <span class="possession-heatmap-header-txt" style="font-size: 0.75rem; font-weight: 800; color: #475569; white-space: nowrap; text-align: center; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 3px; line-height: 1.0;">
-                            ${heatmapViewMode === 'subtype' ? headerImgHtml : srcLabel}
-                            ${countLabelHtml}
-                        </span>
+            const denseClass = totalHalf > 60 ? ' dense' : '';
+            overallHalfGroupsHtml += `
+                <div class="overall-half-waffle-box${denseClass}${isHalfCollapsed ? ' collapsed' : ''}" data-half-key="${hKey}" style="${boxBgStyle} ${boxBorderStyle}">
+                    <div class="overall-half-waffle-header">
+                        <span class="overall-half-waffle-title">${hKey}</span>
+                        <svg class="overall-half-waffle-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease; ${chevronTransform}"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </div>
-                    <!-- 셀들 -->
-                    ${cellsHtml}
+                    <div class="overall-half-waffle-grid">
+                        ${cellsHtml}
+                    </div>
+                    <span class="overall-half-waffle-footer">${rateDisplayHalf} <span style="font-size: 0.85em; opacity: 0.85; color: #666;">(${ownedHalf}/${totalHalf})</span></span>
                 </div>
+                ${cardsHtml}
             `;
         });
 
-        const heatmapTitle = lang === 'ja' ? 'キャラクター・分類別所持率' : lang === 'en' ? 'Rate by Character & Source' : '아이돌・분류별 소지 통계';
-        const heatmapGridHtml = `
-            <div class="possession-heatmap-container ${showHeatmapNumbers ? 'show-numbers' : ''}" style="display: flex; flex-direction: column; gap: 6px; width: 100%; box-sizing: border-box; margin-top: 12px; cursor: pointer; user-select: none;">
-                <div style="display: flex; gap: 0; width: 100%; box-sizing: border-box;">
-                    <!-- 왼쪽 행 라벨 열 -->
-                    <div class="possession-heatmap-row-labels" style="display: flex; flex-direction: column; gap: 0; width: 70px; flex-shrink: 0; box-sizing: border-box;">
-                        <div class="possession-heatmap-row-header-spacer" style="height: 30px; box-sizing: border-box;"></div>
-                        ${rowLabelsHtml}
-                    </div>
-                    <!-- 오스스메별 열들 -->
-                    ${columnsHtml}
-                </div>
+        const hasExpandedYear = sortedHalfKeys.some(hKey => !overallHalfWaffleState[hKey]);
+        const overallSpacerHide = hasExpandedYear ? '' : ' style="display: none;"';
+        const overallSpacersHtml = Array.from({ length: 12 }, () => `<div class="pssr-stat-icon-spacer"${overallSpacerHide}></div>`).join('');
+
+        const overallHalfWaffleHtml = `
+            <div class="overall-half-waffle-container">
+                ${overallHalfGroupsHtml}
+                ${overallSpacersHtml}
             </div>
         `;
 
@@ -3586,53 +3526,142 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 .source-stacked-bar-segment {
                     font-size: 0.68rem;
                 }
-                .possession-heatmap-row-labels {
+                .overall-half-waffle-container {
+                    display: none;
+                    flex-wrap: wrap;
+                    align-items: stretch;
+                    justify-content: center;
+                    gap: 6px;
+                    width: 100%;
+                    margin-top: 10px;
+                    box-sizing: border-box;
+                }
+                .possession-section-card.show-detail .overall-half-waffle-container {
+                    display: flex;
+                }
+                .overall-half-waffle-box {
+                    position: relative;
+                    width: calc(60px * 4 + 6px * 3);
+                    height: 180px;
+                    border-radius: 12px 0 0 12px;
+                    padding: 26px 8px 24px 8px;
+                    box-sizing: border-box;
                     display: flex;
                     flex-direction: column;
-                    gap: 0;
-                    width: 70px;
-                    flex-shrink: 0;
-                    box-sizing: border-box;
-                }
-                .possession-heatmap-row-label {
-                    height: 38px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-start;
-                    padding-left: 8px;
-                    background: #ffffff;
-                    border-radius: 4px 0 0 4px;
-                    box-sizing: border-box;
-                    user-select: none;
-                    border-bottom: 1px solid #f1f5f9;
-                }
-                .possession-heatmap-cell {
-                    height: 38px;
-                    display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 0.65rem;
+                    gap: 8px;
+                    cursor: pointer;
+                    user-select: none;
+                    flex: 0 0 calc(60px * 4 + 6px * 3);
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+                }
+                .overall-half-waffle-box.collapsed {
+                    border-radius: 12px;
+                }
+                .overall-half-waffle-header {
+                    position: absolute;
+                    top: 6px;
+                    left: 8px;
+                    right: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 4px;
+                    font-size: 0.7rem;
                     font-weight: 800;
-                    border-radius: 0 !important;
-                    pointer-events: none;
-                    box-sizing: border-box;
-                    border-bottom: 1px solid rgba(0,0,0,0.03);
-                    border-right: 1px solid rgba(0,0,0,0.03);
-                    user-select: none;
+                    color: #555;
+                    line-height: 1.15;
+                    z-index: 5;
                 }
-                .possession-heatmap-col-header {
-                    height: 30px;
-                    display: flex;
-                    flex-direction: column;
+                .overall-half-waffle-title {
+                    white-space: nowrap;
+                }
+                .overall-half-waffle-footer {
+                    position: absolute;
+                    bottom: 6px;
+                    right: 8px;
+                    color: #666;
+                    font-size: 0.72rem;
+                    font-weight: 800;
+                    line-height: 1;
+                    z-index: 5;
+                    display: inline-flex;
                     align-items: center;
+                    gap: 3px;
+                }
+                .overall-half-waffle-grid {
+                    display: grid;
+                    grid-template-columns: repeat(10, 18px);
+                    gap: 4px;
+                    margin: 0 auto;
+                    padding: 2px;
                     justify-content: center;
-                    pointer-events: none;
+                    align-items: center;
+                }
+                .overall-half-waffle-cell {
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 4px;
                     box-sizing: border-box;
-                    user-select: none;
-                    border-radius: 4px 4px 0 0;
-                    background: #ffffff;
-                    border-bottom: 1px solid #f1f5f9;
-                    border-right: 1px solid #f1f5f9;
+                    flex-shrink: 0;
+                    box-shadow: none;
+                }
+                .overall-half-waffle-box.dense .overall-half-waffle-grid {
+                    grid-template-columns: repeat(12, 16px);
+                    gap: 3px;
+                }
+                .overall-half-waffle-box.dense .overall-half-waffle-cell {
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 3.5px;
+                }
+                @media (max-width: 768px) {
+                    body:not(.is-capturing) .overall-half-waffle-container {
+                        gap: 4px;
+                        margin-top: 8px;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-box {
+                        width: calc(35px * 4 + 4px * 3);
+                        min-width: calc(35px * 4 + 4px * 3);
+                        height: 120px;
+                        padding: 20px 6px 20px 6px;
+                        border-radius: 8px 0 0 8px;
+                        gap: 4px;
+                        flex: 0 0 calc(35px * 4 + 4px * 3);
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-box.collapsed {
+                        border-radius: 8px;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-header {
+                        top: 5px;
+                        left: 6px;
+                        right: 6px;
+                        font-size: 0.6rem;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-footer {
+                        bottom: 5px;
+                        right: 6px;
+                        font-size: 0.6rem;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-grid {
+                        grid-template-columns: repeat(10, 11px);
+                        gap: 2px;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-cell {
+                        width: 11px;
+                        height: 11px;
+                        border-radius: 2.5px;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-box.dense .overall-half-waffle-grid {
+                        grid-template-columns: repeat(12, 9.5px);
+                        gap: 2px;
+                    }
+                    body:not(.is-capturing) .overall-half-waffle-box.dense .overall-half-waffle-cell {
+                        width: 9.5px;
+                        height: 9.5px;
+                        border-radius: 2px;
+                    }
                 }
                 @media (hover: hover) {
                     .char-stat-card:hover {
@@ -3689,12 +3718,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 .possession-section-card.show-detail .possession-overall-bar-container {
                     border-color: ${firstPlaceCharColor} !important;
                     box-shadow: 0 0 0 2.5px ${hexToRgba(firstPlaceCharColor, 0.25)} !important;
-                }
-                .possession-heatmap-container {
-                    display: none !important;
-                }
-                .possession-section-card.show-detail .possession-heatmap-container {
-                    display: flex !important;
                 }
                 .idol-stats-source-card {
                     display: grid;
@@ -3945,14 +3968,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 .plan-subgroup-header-btn span {
                     pointer-events: none;
                 }
-                .heatmap-cell-number {
-                    display: inline-block;
-                    pointer-events: none;
-                }
-                .possession-heatmap-row-sum-val {
-                    display: inline-block;
-                    pointer-events: none;
-                }
                 .idol-stats-char-toggle-group {
                     display: inline-flex;
                     align-items: center;
@@ -3993,7 +4008,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
             <div id="idol-possession-stats-wrapper" style="display: flex; flex-direction: column; gap: 14px;">
                 <!-- Overall Stats Card -->
-                <div class="possession-section-card ${showOverallDetail ? 'show-detail' : ''}" data-is-overall="true" style="background: ${cardBg}; border: ${cardBorder}; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;">
+                <div class="possession-section-card ${showOverallDetail ? 'show-detail' : ''}" data-is-overall="true" style="background: ${cardBg}; border: ${cardBorder}; border-radius: 12px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px;">
                     <div class="idol-stats-overall-header" style="display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 800; color: #333;">
                         <span class="idol-stats-overall-left-wrap" style="display: flex; align-items: center; gap: 6px;">
                             <img class="idol-stats-overall-icon" src="icons/sainou.webp" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0;">
@@ -4023,7 +4038,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                             ${charSegmentsHtml}
                         </div>
                     </div>
-                    ${heatmapGridHtml}
+                    ${overallHalfWaffleHtml}
                 </div>
 
                 <!-- Row for Plan Stats -->
@@ -4031,7 +4046,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     <img src="icons/${highestPlan}.webp" style="width: 15px; height: 15px; object-fit: contain; flex-shrink: 0;">
                     <span>${text.plan_stats}</span>
                 </div>
-                <div class="possession-section-card idol-stats-plan-card" style="background: transparent; border: 1px solid #f0f0f0; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;">
+                <div class="possession-section-card idol-stats-plan-card" style="background: transparent; border: 1px solid #f0f0f0; border-radius: 12px; padding: 16px 12px; display: flex; flex-direction: column; gap: 14px;">
                     <div class="idol-stats-plan-radars-wrapper" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: -6px;">
                         <div class="idol-stats-plan-radar-container">
                             ${planRadarChartHtml}
@@ -4104,13 +4119,6 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 updateStatsUI();
             });
         }
-        const heatmapContainer = scrollArea.querySelector('.possession-heatmap-container');
-        if (heatmapContainer) {
-            heatmapContainer.addEventListener('click', () => {
-                heatmapViewMode = heatmapViewMode === 'source' ? 'subtype' : 'source';
-                updateStatsUI();
-            });
-        }
         const overallCard = scrollArea.querySelector('.possession-section-card[data-is-overall="true"]');
         if (overallCard) {
             const overallBar = overallCard.querySelector('.possession-overall-bar-container');
@@ -4126,6 +4134,26 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     overallBar.classList.remove('no-hover-preview');
                 });
             }
+            overallCard.querySelectorAll('.overall-half-waffle-box').forEach(box => {
+                box.addEventListener('click', () => {
+                    const hKey = box.getAttribute('data-half-key');
+                    if (!hKey) return;
+                    const nextCollapsed = !box.classList.contains('collapsed');
+                    overallHalfWaffleState[hKey] = nextCollapsed;
+                    box.classList.toggle('collapsed', nextCollapsed);
+                    const chevron = box.querySelector('.overall-half-waffle-chevron');
+                    if (chevron) {
+                        chevron.style.transform = nextCollapsed ? 'rotate(-90deg)' : 'rotate(0deg)';
+                    }
+                    overallCard.querySelectorAll(`.overall-half-detail-card[data-half-key="${hKey}"]`).forEach(cardEl => {
+                        cardEl.style.display = nextCollapsed ? 'none' : '';
+                    });
+                    const anyExpanded = !!overallCard.querySelector('.overall-half-waffle-box:not(.collapsed)');
+                    overallCard.querySelectorAll('.overall-half-waffle-container .pssr-stat-icon-spacer').forEach(sp => {
+                        sp.style.display = anyExpanded ? '' : 'none';
+                    });
+                });
+            });
         }
     }
 
@@ -4153,7 +4181,17 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             const ownershipOrder = Number(isCardOwned(b.id)) - Number(isCardOwned(a.id));
             if (ownershipOrder !== 0) return ownershipOrder;
 
-            return sortPssrByCharacterAndRelease(a, b);
+            const charA = getCharacterId(a.id);
+            const charB = getCharacterId(b.id);
+            const charIdxA = CHARACTER_ORDER.indexOf(charA);
+            const charIdxB = CHARACTER_ORDER.indexOf(charB);
+            if (charIdxA !== charIdxB) return charIdxA - charIdxB;
+
+            const dateA = a.releasedAt || '1970-01-01';
+            const dateB = b.releasedAt || '1970-01-01';
+            if (dateA !== dateB) return dateA.localeCompare(dateB);
+
+            return a.id.localeCompare(b.id);
         });
     };
 
@@ -4838,6 +4876,32 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     el.style.setProperty('display', 'none', 'important');
                 });
 
+                // Collapse year waffle detail cards during overall capture so only the waffle boxes remain visible
+                const overallCaptureCard = scrollArea.querySelector('.possession-section-card[data-is-overall="true"]');
+                const overallCaptureContainer = overallCaptureCard ? overallCaptureCard.querySelector('.overall-half-waffle-container') : null;
+                const origOverallHasDetail = overallCaptureCard ? overallCaptureCard.classList.contains('show-detail') : false;
+                const origOverallBoxesState = [];
+                const origOverallCardsDisplay = [];
+
+                if (!isPlanAll && !isSourceAll && !isCharAll && overallCaptureCard && overallCaptureContainer) {
+                    overallCaptureCard.classList.add('show-detail');
+                    overallCaptureCard.querySelectorAll('.overall-half-waffle-box').forEach(box => {
+                        const chevron = box.querySelector('.overall-half-waffle-chevron');
+                        origOverallBoxesState.push({
+                            box,
+                            chevron,
+                            collapsed: box.classList.contains('collapsed'),
+                            transform: chevron ? chevron.style.transform : ''
+                        });
+                        box.classList.add('collapsed');
+                        if (chevron) chevron.style.transform = 'rotate(-90deg)';
+                    });
+                    overallCaptureCard.querySelectorAll('.overall-half-detail-card').forEach(cardEl => {
+                        origOverallCardsDisplay.push({ cardEl, display: cardEl.style.display });
+                        cardEl.style.display = 'none';
+                    });
+                }
+
                 // Programmatically set up the plan drawer contents
                 const detailsDiv = scrollArea.querySelector('#plan-stat-details');
                 const origPlanDetailsHtml = detailsDiv ? detailsDiv.innerHTML : '';
@@ -4847,6 +4911,28 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                 scrollArea.querySelectorAll('.idol-stats-plan-col').forEach(col => {
                     origPlanColsActive.push({ col, active: col.classList.contains('active') });
                 });
+
+                // During plan/source image capture: collapse 100% waffle charts, expand incomplete ones
+                const applyCaptureWaffleStateByRate = (root) => {
+                    if (!root) return;
+                    root.querySelectorAll('.pssr-stat-icons-container').forEach(container => {
+                        container.querySelectorAll('.pssr-stat-waffle-wrap[data-waffle-group]').forEach(waffleWrap => {
+                            const group = waffleWrap.dataset.waffleGroup;
+                            if (!group) return;
+                            const totalCells = waffleWrap.querySelectorAll('.pssr-waffle-cell').length;
+                            const unownedCells = waffleWrap.querySelectorAll('.pssr-waffle-cell.unowned').length;
+                            const shouldCollapse = totalCells > 0 && unownedCells === 0;
+                            waffleWrap.classList.toggle('collapsed', shouldCollapse);
+                            container.querySelectorAll(`.pssr-stat-icon-wrap[data-waffle-group="${group}"]`).forEach(icon => {
+                                icon.style.display = shouldCollapse ? 'none' : '';
+                            });
+                        });
+                        const hasVisibleIcon = Array.from(container.querySelectorAll('.pssr-stat-icon-wrap')).some(icon => icon.style.display !== 'none');
+                        container.querySelectorAll('.pssr-stat-icon-spacer').forEach(spacer => {
+                            spacer.style.display = hasVisibleIcon ? '' : 'none';
+                        });
+                    });
+                };
 
                 if (isPlanAll && detailsDiv) {
                     const planCols = scrollArea.querySelectorAll('.idol-stats-plan-col');
@@ -4880,9 +4966,11 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
                     allPlansHtml += '</div>';
                     detailsDiv.innerHTML = allPlansHtml;
+                    applyCaptureWaffleStateByRate(detailsDiv);
                     detailsDiv.style.display = 'flex';
                     detailsDiv.dataset.activePlan = 'all';
                 } else if (detailsDiv) {
+                    scrollArea.querySelectorAll('.idol-stats-plan-col').forEach(col => col.classList.remove('active'));
                     detailsDiv.style.display = 'none';
                 }
 
@@ -4935,6 +5023,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                                 const titleEl = ownedGroup.querySelector('.plan-group-title');
                                 if (titleEl) titleEl.style.display = 'none';
                                 ownedContainer.innerHTML = buildIconsHtml(sourceCards, null);
+                                applyCaptureWaffleStateByRate(detailsDiv);
                                 ownedGroup.style.cssText = `display: flex; flex-direction: column; gap: 8px; width: 100%; box-sizing: border-box; background-color: transparent; border: none; padding: 0;`;
                             } else {
                                 ownedGroup.style.display = 'none';
@@ -5196,6 +5285,18 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     // Restore original hidden elements
                     origDisplays.forEach(item => {
                         item.el.style.setProperty('display', item.display, item.displayPriority || '');
+                    });
+
+                    // Restore original overall year waffle box states
+                    if (overallCaptureCard) {
+                        overallCaptureCard.classList.toggle('show-detail', origOverallHasDetail);
+                    }
+                    origOverallBoxesState.forEach(item => {
+                        item.box.classList.toggle('collapsed', item.collapsed);
+                        if (item.chevron) item.chevron.style.transform = item.transform;
+                    });
+                    origOverallCardsDisplay.forEach(item => {
+                        item.cardEl.style.display = item.display;
                     });
 
                     // Restore original plan stats details states

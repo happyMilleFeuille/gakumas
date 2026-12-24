@@ -1526,11 +1526,11 @@ export const produceList = [
         item: {
             name: "憧れの標",
             name_kr: "동경의 길잡이",
-            desc: "액티브 카드 사용 후, 호조가 8턴 이상일 경우\n✦ goodcondition4\n✦ use1\n✦ inlesson1",
+            desc: "액티브 카드 사용 후 호조가 8턴 이상일 경우\n✦ goodcondition4\n✦ use1\n✦ inlesson1",
             desc_ja: "アクティブスキルカード使用後、好調が8ターン以上の場合、\n✦ goodcondition4\n✦ use1\n✦ inlesson1",
         },
         itemplus: {
-            desc: "액티브 카드 사용 후, 호조가 8턴 이상일 경우\n✦ goodcondition5\n✦ use1\n✦ genki5\n✦ inlesson1",
+            desc: "액티브 카드 사용 후 호조가 8턴 이상일 경우\n✦ goodcondition5\n✦ use1\n✦ genki5\n✦ inlesson1",
             desc_ja: "アクティブスキルカード使用後、好調が8ターン以上の場合、\n✦ goodcondition5\n✦ use1\n✦ genki5\n✦ inlesson1",
         },
         card: {
@@ -1572,11 +1572,11 @@ export const produceList = [
         item: {
             name: "勇気の標",
             name_kr: "용기의 길잡이",
-            desc: "카드 사용 시, 집중이 13이상일 경우\n✦ use1\n✦ concentration4\n✦ inlesson1",
+            desc: "카드 사용 시 집중이 13이상일 경우\n✦ use1\n✦ concentration4\n✦ inlesson1",
             desc_ja: "スキルカード使用時、集中が13以上の場合、\n✦ use1\n✦ concentration4\n✦ inlesson1",
         },
         itemplus: {
-            desc: "카드 사용 시, 집중이 13이상일 경우\n✦ use1\n✦ concentration7\n✦ inlesson1",
+            desc: "카드 사용 시 집중이 13이상일 경우\n✦ use1\n✦ concentration7\n✦ inlesson1",
             desc_ja: "スキルカード使用時、集中が13以上の場合、\n✦ use1\n✦ concentration7\n✦ inlesson1",
         },
         card: {
@@ -2297,7 +2297,7 @@ export const produceList = [
             desc_ja: "未確認",
         },
         cardsecondplus: {
-            desc: "✦ use1\n✦ 이후 5회까지「여러분을 푹 빠지게 (반짝임)」 사용 시 호조 3턴\n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc: "✦ use1\n✦ 이후 5회까지 「여러분을 푹 빠지게 (반짝임)」 사용 시 호조 3턴\n <span style='color:#8B8FD8'> nooverlab limit1",
             desc_ja: "✦ use1\n✦ 以降5回まで、「皆さんを夢中に（輝）」使用時、好調3ターン\n <span style='color:#8B8FD8'>	nooverlab limit1",
         },
         tokencard: {

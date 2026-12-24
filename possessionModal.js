@@ -165,8 +165,15 @@ const getPlanLabel = (plan) => {
 };
 
 function calculatePossessionStats(rarityFilter, sourceFilter, typeFilter, planFilter) {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    const todayStr = `${yyyy}-${mm}-${dd}`;
+
     const activeCards = cardList.filter(c => {
         if (c.encyclopedia === false) return false;
+        if (c.releasedAt && c.releasedAt > todayStr) return false;
 
         // Rarity filter
         if (rarityFilter && rarityFilter.length > 0) {
