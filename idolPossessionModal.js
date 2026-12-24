@@ -28,6 +28,13 @@ window.getGrayscaleDataUrl = function (imgEl) {
     }
 };
 
+const YEAR_LABEL_COLORS = {
+    '2024': '#ffbe98',
+    '2025': '#a47764',
+    '2026': '#f1f0ec',
+    '2027': '#86ced2'
+};
+
 const SUB_TYPE_LABELS = {
     ko: {
         goodcondition: '호조',
@@ -1520,6 +1527,11 @@ export function openIdolPossessionModal() {
                     right: auto !important;
                     bottom: 2px !important;
                     font-size: 6px !important;
+                    gap: 1.5px !important;
+                }
+                .pssr-char-card-year-dot {
+                    width: 3.5px !important;
+                    height: 3.5px !important;
                 }
                 .plan-subgroup-col-left {
                     padding: 2px 4px !important;
@@ -1667,6 +1679,11 @@ export function openIdolPossessionModal() {
                     right: auto !important;
                     bottom: 3px !important;
                     font-size: 9px !important;
+                    gap: 2.5px !important;
+                }
+                body.is-capturing .pssr-char-card-year-dot {
+                    width: 5px !important;
+                    height: 5px !important;
                 }
                 body.is-capturing .pssr-stat-icons-container,
                 body.is-capturing .pssr-char-icons-container {
@@ -2365,6 +2382,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
             const releaseYear = String(c.releasedAt || '').split('-')[0];
             const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
+            const yearColor = YEAR_LABEL_COLORS[releaseYear] || '#fff';
 
             html += `
                 <div class="pssr-stat-icon-wrap"${waffleGroupAttr} style="${containerStyle}${hideStyle}" title="${cardName}">
@@ -2372,7 +2390,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="${imgStyle}">
                     </div>
                     <span class="pssr-char-badge" style="background-color: ${charColor};">${badgeText}</span>
-                    ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
+                    ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; display: inline-flex; align-items: center; gap: 2.5px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;"><span class="pssr-char-card-year-dot" style="width: 5px; height: 5px; border-radius: 50%; background-color: ${yearColor}; flex-shrink: 0;"></span>${yearLabel}</span>` : ''}
                     <img class="pssr-plan-badge" src="${planBadgeIcon}">
                 </div>
             `;
@@ -3155,6 +3173,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                         : `border: 1px solid #ccc;`;
                     const releaseYear = String(c.releasedAt || '').split('-')[0];
                     const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
+                    const yearColor = YEAR_LABEL_COLORS[releaseYear] || '#fff';
 
                     const imgStyle = isOwned
                         ? `display: block; opacity: 1;`
@@ -3170,7 +3189,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                             </div>
 
                             <span class="pssr-char-badge" style="background-color: ${charColor};">${getBadgeText(c, lang)}</span>
-                            ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
+                            ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; display: inline-flex; align-items: center; gap: 2.5px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;"><span class="pssr-char-card-year-dot" style="width: 5px; height: 5px; border-radius: 50%; background-color: ${yearColor}; flex-shrink: 0;"></span>${yearLabel}</span>` : ''}
                             <img class="pssr-plan-badge" src="icons/${c.plan || 'sense'}.webp">
                         </div>
                     `;
@@ -3493,6 +3512,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
                 const releaseYear = String(c.releasedAt || '').split('-')[0];
                 const yearLabel = releaseYear ? `${releaseYear.slice(-2)}'` : '';
+                const yearColor = YEAR_LABEL_COLORS[releaseYear] || '#fff';
 
                 cardsHtml += `
                     <div class="pssr-stat-icon-wrap overall-half-detail-card" data-half-key="${hKey}" style="${containerStyle}${cardHideStyle}" title="${cardName}">
@@ -3500,7 +3520,7 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                             <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="${imgStyle}">
                         </div>
                         <span class="pssr-char-badge" style="background-color: ${charColor};">${badgeText}</span>
-                        ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;">${yearLabel}</span>` : ''}
+                        ${yearLabel ? `<span class="pssr-char-card-year" style="position: absolute; left: 4px; bottom: 3px; display: inline-flex; align-items: center; gap: 2.5px; color: #fff; font-size: 9px; font-weight: 800; line-height: 1; z-index: 5; pointer-events: none; user-select: none;"><span class="pssr-char-card-year-dot" style="width: 5px; height: 5px; border-radius: 50%; background-color: ${yearColor}; flex-shrink: 0;"></span>${yearLabel}</span>` : ''}
                         <img class="pssr-plan-badge" src="${planBadgeIcon}">
                     </div>
                 `;
