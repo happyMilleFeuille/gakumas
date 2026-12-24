@@ -3410,13 +3410,19 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
         let overallHalfGroupsHtml = '';
         sortedHalfKeys.forEach(hKey => {
-            const hCards = [...halfMap[hKey]].sort((a, b) => {
-                const ownedA = isCardOwned(a.id) ? 0 : 1;
-                const ownedB = isCardOwned(b.id) ? 0 : 1;
-                if (ownedA !== ownedB) return ownedA - ownedB;
+            const halfCharOwnedCounts = {};
+            halfMap[hKey].forEach(c => {
+                if (!isCardOwned(c.id)) return;
+                const cId = getCharacterId(c.id);
+                if (cId) halfCharOwnedCounts[cId] = (halfCharOwnedCounts[cId] || 0) + 1;
+            });
 
+            const hCards = [...halfMap[hKey]].sort((a, b) => {
                 const charA = getCharacterId(a.id);
                 const charB = getCharacterId(b.id);
+                const countDiff = (halfCharOwnedCounts[charB] || 0) - (halfCharOwnedCounts[charA] || 0);
+                if (countDiff !== 0) return countDiff;
+
                 const idxA = CHARACTER_ORDER.indexOf(charA);
                 const idxB = CHARACTER_ORDER.indexOf(charB);
                 if (idxA !== idxB) return idxA - idxB;
@@ -4160,6 +4166,18 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
 
     const sortPlanCardsBySubtype = (cards, plan) => {
         const specs = PLAN_SPECS[plan] || [];
+        const groupCharOwnedCounts = {};
+        cards.forEach(c => {
+            if (!isCardOwned(c.id)) return;
+            const anotherKey = c.another ? 1 : 0;
+            const subKey = getNormalizedSubtype(c) || '';
+            const cId = getCharacterId(c.id);
+            if (!cId) return;
+            const gKey = `${anotherKey}_${subKey}`;
+            if (!groupCharOwnedCounts[gKey]) groupCharOwnedCounts[gKey] = {};
+            groupCharOwnedCounts[gKey][cId] = (groupCharOwnedCounts[gKey][cId] || 0) + 1;
+        });
+
         return [...cards].sort((a, b) => {
             const anotherA = a.another ? 1 : 0;
             const anotherB = b.another ? 1 : 0;
@@ -4173,11 +4191,13 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
             const orderB = idxB === -1 ? 999 : idxB;
             if (orderA !== orderB) return orderA - orderB;
 
-            const ownershipOrder = Number(isCardOwned(b.id)) - Number(isCardOwned(a.id));
-            if (ownershipOrder !== 0) return ownershipOrder;
-
             const charA = getCharacterId(a.id);
             const charB = getCharacterId(b.id);
+            const gKey = `${anotherA}_${subA || ''}`;
+            const gCounts = groupCharOwnedCounts[gKey] || {};
+            const countDiff = (gCounts[charB] || 0) - (gCounts[charA] || 0);
+            if (countDiff !== 0) return countDiff;
+
             const charIdxA = CHARACTER_ORDER.indexOf(charA);
             const charIdxB = CHARACTER_ORDER.indexOf(charB);
             if (charIdxA !== charIdxB) return charIdxA - charIdxB;
