@@ -3624,9 +3624,10 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     body:not(.is-capturing) .overall-half-waffle-box {
                         width: calc(35px * 4 + 4px * 3);
                         min-width: calc(35px * 4 + 4px * 3);
-                        height: 120px;
-                        padding: 20px 6px 20px 6px;
+                        height: 105px;
+                        padding: 16px 6px 16px 6px;
                         border-radius: 8px 0 0 8px;
+                        border-width: 1px;
                         gap: 4px;
                         flex: 0 0 calc(35px * 4 + 4px * 3);
                     }
