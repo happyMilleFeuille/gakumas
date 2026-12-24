@@ -2340,7 +2340,7 @@ export const produceList = [
             desc: "✦ motivation2\n✦ 턴 추가+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
             desc_ja: "✦ motivation2\n✦ ターン追加+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
         }
-    },/*
+    },
     {
         id: "ssrmao_hiffes", name: "가라쿠타 로드", name_ja: "ガラクタロード", name_en: "GARAKUTA ROAD", category: "hif", osusume: "goodimpression", rarity: "PSSR", youtube_url: "https://youtu.be/O9oCfxSJXTY?si=52fg2ny6E-8hIYe8", plan: "logic", jumpTime2: 8.3, source: "limited_f", releasedAt: "2027-01-04",
         item: {
@@ -2406,7 +2406,7 @@ export const produceList = [
             desc: "startingcard\n✦ fullpower1\n✦ draw1\n✦ use1\n✦ 다음 턴 fullpower1・draw1\n <span style='color:#8B8FD8'>nooverlab limit1",
             desc_ja: "startingcard\n✦ fullpower1\n✦ draw1\n✦ use1\n✦ 次のターン、fullpower1・draw1\n <span style='color:#8B8FD8'>nooverlab limit1",
         }
-    },*/
+    },
 
 
 
