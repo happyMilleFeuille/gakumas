@@ -3714,12 +3714,12 @@ export const produceList = [
         item: {
             name: "あたしたちの約束",
             name_kr: "우리들의 약속",
-            desc: "턴 종료 시 레슨 중 얻은 누계 전력치가 13이상인 경우\n✦ いつもあなたの隣で의 plusattack1\n✦ hpreduce1\n✦ 다음 턴 いつもあなたの隣で를 손패로 이동\n✦ inlesson2",
-            desc_ja: "ターン終了時、このレッスン中累計全力値が13以上の場合、\n✦ いつもあなたの隣でのplusattack1\n✦ hpreduce1\n✦ 次のターン、いつもあなたの隣でを手札に移動\n✦ inlesson2",
+            desc: "턴 종료 시 레슨 중 얻은 누계 전력치가 13이상인 경우\n✦ いつもあなたの隣で의 plusattack1\n✦ hpreduce1\n✦ 다음 턴 「항상 당신의 곁에」를 손패로 이동\n✦ inlesson2",
+            desc_ja: "ターン終了時、このレッスン中累計全力値が13以上の場合、\n✦ いつもあなたの隣でのplusattack1\n✦ hpreduce1\n✦ 次のターン、「いつもあなたの隣で」を手札に移動\n✦ inlesson2",
         },
         itemplus: {
-            desc: "턴 종료 시 레슨 중 얻은 누계 전력치가 13이상인 경우\n✦ いつもあなたの隣で의 plusattack1\n✦ 다음 턴 いつもあなたの隣で를 손패로 이동\n✦ inlesson2",
-            desc_ja: "ターン終了時、このレッスン中累計全力値が13以上の場合、\n✦ いつもあなたの隣でのplusattack1\n✦ 次のターン、いつもあなたの隣でを手札に移動\n✦ inlesson2",
+            desc: "턴 종료 시 레슨 중 얻은 누계 전력치가 13이상인 경우\n✦ いつもあなたの隣で의 plusattack1\n✦ 다음 턴 「항상 당신의 곁에」를 손패로 이동\n✦ inlesson2",
+            desc_ja: "ターン終了時、このレッスン中累計全力値が13以上の場合、\n✦ いつもあなたの隣でのplusattack1\n✦ 次のターン、「いつもあなたの隣で」を手札に移動\n✦ inlesson2",
         },
         card: {
             name: "いつもあなたの隣で",
