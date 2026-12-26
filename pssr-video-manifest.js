@@ -11,6 +11,7 @@ ssrchina_1st15another
 ssrchina_1st4another
 ssrchina_1st5another
 ssrchina_1st7another
+ssrchina_1st8another
 ssrchina_2nd
 ssrchina_3rd
 ssrchina_campusfes
@@ -58,6 +59,7 @@ ssrkotone_ameagariunit
 ssrkotone_campusfes
 ssrkotone_gamusyaralimited
 ssrkotone_gomywaylimited
+ssrkotone_hiffes
 ssrkotone_kanmurilimited
 ssrlilja_1st
 ssrlilja_1st10another
@@ -250,6 +252,7 @@ ssrume_3rd
 ssrume_christmaslimited
 ssrume_endlesslimited
 ssrume_gomywaylimited
+ssrume_hiffes
 ssrume_starmineunit
 `.trim().split(/\s+/));
 
