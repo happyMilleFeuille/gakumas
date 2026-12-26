@@ -1803,11 +1803,11 @@ export const cardList = [
         extra1: "param", extra2: "ranenhance",
         abilities:
             [
-                "hpmax",
-                "hpmax",
+                "percentparam",
+                "sp_param",
                 "supportrateup",
-                "hpmax",
-                "hpmax",
+                "delete4",
+                "get_motivation",
                 "event_paraup"
             ]
     },
