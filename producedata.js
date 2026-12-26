@@ -2273,8 +2273,8 @@ export const produceList = [
         item: {
             name: "燃え上がる輝き",
             name_kr: "뜨겁게 타오르는 반짝임",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "호조 상태일 경우 호조 효과의 카드를 2회 사용할 때마다\n✦ 「여러분을 푹 빠지게 (반짝임)」을 덱의 맨 앞에 생성",
+            desc_ja: "好調状態の場合、好調効果のスキルカードを2回使用するごとに、\n✦ 「皆さんを夢中に（輝）」を山札の一番上に生成",
         },
         itemplus: {
             desc: "호조 상태일 경우 호조 효과의 카드를 2회 사용할 때마다\n✦ 「여러분을 푹 빠지게 (반짝임)」을 덱의 맨 앞에 생성\n✦ genki1",
@@ -2283,8 +2283,8 @@ export const produceList = [
         card: {
             name: "叶えた夢は、いまも",
             name_kr: "이루었던 꿈은 지금도",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "호조가 20턴 이상일 경우 사용 가능\n✦ genki7\n✦ concentration2\n✦ goodconditionz2\n✦ 제외에 있는 「여러분을 푹 빠지게 (반짝임)」 1장마다 호조 1턴\n✦ 재연 : 남은 턴이 3턴 이내일 때 턴 개시 후 자신을 재사용 (최대 3회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "好調が20ターン以上の場合、使用可\n✦ genki7\n✦ concentration2\n✦ goodconditionz2\n✦ 除外にある「皆さんを夢中に（輝）」1枚につき、goodcondition1\n✦ 再演：残り3ターン以内のターン開始後、自身を再使用（3回まで・ターン内1回まで）\n <span style='color:#8B8FD8'>　nooverlab limit1",
         },
         cardplus: {
             desc: "호조가 20턴 이상일 경우 사용 가능\n✦ genki9\n✦ concentration2\n✦ goodconditionz2\n✦ 제외에 있는 「여러분을 푹 빠지게 (반짝임)」 1장마다 호조 1턴\n✦ 재연 : 남은 턴이 3턴 이내일 때 턴 개시 후 자신을 재사용 (최대 3회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
@@ -2293,8 +2293,8 @@ export const produceList = [
         cardsecond: {
             name: "皆さんを夢中に",
             name_kr: "여러분을 푹 빠지게",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "✦ use1\n✦ 이후 5회까지 「여러분을 푹 빠지게 (반짝임)」 사용 시 호조 3턴\n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc_ja: "✦ use1\n✦ 以降5回まで、「皆さんを夢中に（輝）」使用時、好調3ターン\n <span style='color:#8B8FD8'>	nooverlab limit1",
         },
         cardsecondplus: {
             desc: "✦ use1\n✦ 이후 5회까지 「여러분을 푹 빠지게 (반짝임)」 사용 시 호조 3턴\n <span style='color:#8B8FD8'> nooverlab limit1",
@@ -2313,8 +2313,8 @@ export const produceList = [
         item: {
             name: "夢中にさせる輝き",
             name_kr: "빠져들게 만드는 반짝임",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "레슨 개시 시\n✦ motivation1\n✦ 다음에 사용하는 「전해져라~~~앗!」의 효과를 1회 더 발동 (1회)\n✦ hpreduce1\n✦ inlesson1",
+            desc_ja: "レッスン開始時、\n✦ motivation1\n✦ 次に使用する「伝われ～～～っ！」の効果をもう1回発動（1回）\n✦ hpreduce1\n✦ inlesson1",
         },
         itemplus: {
             desc: "레슨 개시 시\n✦ motivation1\n✦ 다음에 사용하는 「전해져라~~~앗!」의 효과를 1회 더 발동 (1회)\n✦ inlesson1",
@@ -2323,8 +2323,8 @@ export const produceList = [
         card: {
             name: "夢みたいな現実",
             name_kr: "꿈만 같은 현실",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "✦ genki4 (의욕 효과 1.6배 적용)\n✦ hprecovery1\n✦ 재연 : 2턴 마다 의욕이 12이상일 경우 자신을 재사용 (최대 2회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
+            desc_ja: "✦ genki4（やる気効果を1.6倍適用）\n✦ hprecovery1\n✦ 再演：2ターンごとに、やる気が12以上の場合、自身を再使用（2回まで・ターン内1回まで）\n <span style='color:#8B8FD8'>　nooverlab limit1",
         },
         cardplus: {
             desc: "✦ genki4 (의욕 효과 1.6배 적용)\n✦ hprecovery2\n✦ 재연 : 2턴 마다 의욕이 12이상일 경우 자신을 재사용 (최대 2회・턴 내 1회 제한) \n <span style='color:#8B8FD8'>　nooverlab limit1",
@@ -2333,8 +2333,8 @@ export const produceList = [
         cardsecond: {
             name: "伝われ～～～っ！",
             name_kr: "전해져라~~~앗!",
-            desc: "미확인",
-            desc_ja: "未確認",
+            desc: "✦ motivation1\n✦ 턴 추가+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
+            desc_ja: "✦ motivation1\n✦ ターン追加+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",
         },
         cardsecondplus: {
             desc: "✦ motivation2\n✦ 턴 추가+1\n✦ use1\n✦ draw1 \n <span style='color:#8B8FD8'> nooverlab limit1",

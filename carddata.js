@@ -736,6 +736,28 @@ export const cardList = [
             ]
     },
     {
+        id: "vocal_distlogic2",
+        name: "우리들에게 불가능이란 없다!",
+        name_ja: "我々に不可能はないッ！",
+        type: "vocal",
+        plan: "logic",
+        have: "item",
+        item_effects: [{ type: "action", trigger: ["get_motivation"], triggertext: "vocal700", stats: { vocal: 20 }, targettext: ["hp5"], max: 2 }],
+        releasedAt: "2026-12-26",
+        rarity: "SSR",
+        source: "dist",
+        extra1: "param", extra2: "ranenhance",
+        abilities:
+            [
+                "fixedparam",
+                "sp_lessonup",
+                "supportrateup",
+                "sp_param",
+                "class",
+                "event_paraup"
+            ]
+    },
+    {
         id: "vocal_limitedlogic1",
         name: "반드시 전해드리겠어욧!",
         name_ja: "絶対にお渡ししますわっ!",
