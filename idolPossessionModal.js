@@ -698,12 +698,27 @@ export function openIdolPossessionModal() {
                 position: relative;
             }
             .pssr-card-thumb {
+                position: relative;
                 width: 120px;
                 height: 216px;
-                border-radius: 6px;
+                border-radius: 6px 6px 0 0;
                 overflow: hidden;
                 background: #f0f0f0;
                 box-sizing: border-box;
+            }
+            .pssr-selection-another-badge {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                color: #fff;
+                font-size: 0.62rem;
+                font-weight: 800;
+                padding: 2px 6px;
+                border-radius: 6px 0 0 0;
+                line-height: 1.2;
+                z-index: 5;
+                pointer-events: none;
+                user-select: none;
             }
             .pssr-card-name {
                 font-size: 0.65rem;
@@ -1070,7 +1085,12 @@ export function openIdolPossessionModal() {
                 .pssr-card-thumb {
                     width: 100% !important;
                     height: 100px !important;
-                    border-radius: 4px !important;
+                    border-radius: 4px 4px 0 0 !important;
+                }
+                .pssr-selection-another-badge {
+                    font-size: 0.44rem !important;
+                    padding: 1.5px 4px !important;
+                    border-radius: 4px 0 0 0 !important;
                 }
                 .pssr-card-name {
                     font-size: 0.35rem !important;
@@ -1858,15 +1878,20 @@ export function openIdolPossessionModal() {
                 cardBox.className = 'pssr-selection-item';
                 cardBox.dataset.cardId = c.id;
 
-                const imgStyle = isOwned
-                    ? `border: 2px solid ${charColor}; filter: none; opacity: 1;`
-                    : 'border: 1px solid #ccc; filter: grayscale(90%); opacity: 0.8;';
+                const thumbBorderStyle = isOwned
+                    ? `border: 2px solid ${charColor};`
+                    : 'border: 1px solid #ccc;';
+                const thumbImgFilterStyle = isOwned
+                    ? 'filter: none; opacity: 1;'
+                    : 'filter: grayscale(90%); opacity: 0.8;';
 
                 const suffix = c.another ? '1.webp' : '2.webp';
+                const anotherBadgeText = lang === 'ja' ? 'アナザー' : (lang === 'en' ? 'Another' : '어나더');
 
                 cardBox.innerHTML = `
-                    <div class="pssr-card-thumb" style="${imgStyle}">
-                        <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    <div class="pssr-card-thumb" style="${thumbBorderStyle}">
+                        <img src="idols/thumb/${c.id}${suffix}" onerror="this.src='idols/${c.id}${suffix}'; this.onerror=function(){this.src='icons/idol.png'};" style="width: 100%; height: 100%; object-fit: cover; display: block; ${thumbImgFilterStyle}">
+                        ${c.another ? `<span class="pssr-selection-another-badge" style="background-color: ${charColor};">${anotherBadgeText}</span>` : ''}
                     </div>
                     <span class="pssr-card-name">
                         ${cardNameText}
@@ -1884,11 +1909,14 @@ export function openIdolPossessionModal() {
 
                     // Update UI state without re-rendering everything to prevent scroll jumps
                     const thumb = cardBox.querySelector('.pssr-card-thumb');
+                    const thumbImg = thumb ? thumb.querySelector('img') : null;
 
                     if (nextOwned) {
                         thumb.style.border = `2px solid ${charColor}`;
-                        thumb.style.filter = 'none';
-                        thumb.style.opacity = '1';
+                        if (thumbImg) {
+                            thumbImg.style.filter = 'none';
+                            thumbImg.style.opacity = '1';
+                        }
                         if (!cardBox.querySelector('.pssr-check-badge')) {
                             const badge = document.createElement('div');
                             badge.className = 'pssr-check-badge';
@@ -1898,8 +1926,10 @@ export function openIdolPossessionModal() {
                         }
                     } else {
                         thumb.style.border = '1px solid #ccc';
-                        thumb.style.filter = 'grayscale(90%)';
-                        thumb.style.opacity = '0.8';
+                        if (thumbImg) {
+                            thumbImg.style.filter = 'grayscale(90%)';
+                            thumbImg.style.opacity = '0.8';
+                        }
                         const badge = cardBox.querySelector('.pssr-check-badge');
                         if (badge) badge.remove();
                     }
@@ -4930,15 +4960,14 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     el.style.setProperty('display', 'none', 'important');
                 });
 
-                // Collapse year waffle detail cards during overall capture so only the waffle boxes remain visible
+                // Keep current show-detail state on overall card; only collapse year waffle boxes during capture
                 const overallCaptureCard = scrollArea.querySelector('.possession-section-card[data-is-overall="true"]');
                 const overallCaptureContainer = overallCaptureCard ? overallCaptureCard.querySelector('.overall-half-waffle-container') : null;
-                const origOverallHasDetail = overallCaptureCard ? overallCaptureCard.classList.contains('show-detail') : false;
                 const origOverallBoxesState = [];
                 const origOverallCardsDisplay = [];
+                const origOverallSpacersDisplay = [];
 
                 if (!isPlanAll && !isSourceAll && !isCharAll && overallCaptureCard && overallCaptureContainer) {
-                    overallCaptureCard.classList.add('show-detail');
                     overallCaptureCard.querySelectorAll('.overall-half-waffle-box').forEach(box => {
                         origOverallBoxesState.push({
                             box,
@@ -4949,6 +4978,10 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     overallCaptureCard.querySelectorAll('.overall-half-detail-card').forEach(cardEl => {
                         origOverallCardsDisplay.push({ cardEl, display: cardEl.style.display });
                         cardEl.style.display = 'none';
+                    });
+                    overallCaptureContainer.querySelectorAll('.pssr-stat-icon-spacer').forEach(sp => {
+                        origOverallSpacersDisplay.push({ sp, display: sp.style.display });
+                        sp.style.display = 'none';
                     });
                 }
 
@@ -5338,14 +5371,14 @@ function showIdolPossessionStats(modal, pssrCards, ownedMap, lang, text, closeMo
                     });
 
                     // Restore original overall year waffle box states
-                    if (overallCaptureCard) {
-                        overallCaptureCard.classList.toggle('show-detail', origOverallHasDetail);
-                    }
                     origOverallBoxesState.forEach(item => {
                         item.box.classList.toggle('collapsed', item.collapsed);
                     });
                     origOverallCardsDisplay.forEach(item => {
                         item.cardEl.style.display = item.display;
+                    });
+                    origOverallSpacersDisplay.forEach(item => {
+                        item.sp.style.display = item.display;
                     });
 
                     // Restore original plan stats details states
